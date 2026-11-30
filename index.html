@@ -1,0 +1,4892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años - July Jasbleidy</title>
+
+<style>
+/* LOS ESTILOS ORIGINALES DE LAS ESCENAS 1 Y 2 SE CONSERVAN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #10091f;
+    color: #fff;
+}
+
+/* BOTÓN DE PAUSAR / REPRODUCIR MÚSICA (OCULTO EN ESCENA 2) */
+.music-toggle-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9999;
+    padding: 9px 14px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(83, 43, 114, 0.92), rgba(27, 11, 45, 0.95));
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 220, 165, 0.35);
+    transition: 0.25s;
+}
+
+.music-toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255, 220, 165, 0.65);
+}
+
+.music-toggle-btn.hidden {
+    display: none;
+}
+
+/* CRÉDITOS CON UN POCO MÁS DE COLOR EN TODAS LAS PÁGINAS / ESCENAS */
+.credits-badge {
+    position: relative;
+    z-index: 3;
+    display: block;
+    margin: 12px auto 4px;
+    padding: 4px 10px;
+    color: #d6c3e8;
+    font-size: 10px;
+    line-height: 1.45;
+    letter-spacing: 0.25px;
+    text-align: center;
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(243, 214, 161, 0.22);
+}
+
+.credits-badge .credits-ornament {
+    display: none;
+}
+
+.credits-badge .credits-author {
+    display: inline;
+    color: #f4d69c;
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.credits-badge .credits-sub {
+    display: block;
+    margin-top: 1px;
+    color: #b9a7cf;
+    font-size: 9.5px;
+}
+
+.scene1-credits {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    z-index: 26;
+    margin: 0;
+    padding: 2px 8px;
+    width: max-content;
+    max-width: 94vw;
+    font-size: 9.5px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+/* CIELO Y ESCENA 1 */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 60%, #6b3799 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 25%, rgba(255, 210, 130, 0.14), transparent 40%),
+        linear-gradient(#0c0618 0%, #24103c 55%, #120822 100%);
+}
+
+.moon {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    top: 8%;
+    right: 12%;
+    border-radius: 50%;
+    background: #fff3cc;
+    box-shadow: 0 0 38px #ffe4a1, 0 0 95px #dcaeff;
+    opacity: .94;
+    z-index: 1;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 90%, transparent),
+        radial-gradient(2px 2px at 25% 12%, #ffe8ad 90%, transparent),
+        radial-gradient(2px 2px at 45% 18%, white 90%, transparent),
+        radial-gradient(2px 2px at 70% 12%, white 90%, transparent),
+        radial-gradient(2px 2px at 85% 30%, #ffe8ad 90%, transparent),
+        radial-gradient(2px 2px at 60% 35%, white 90%, transparent),
+        radial-gradient(2px 2px at 18% 42%, white 90%, transparent);
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.mountains {
+    position: absolute;
+    bottom: 24%;
+    width: 100%;
+    height: 32%;
+    background: #150c26;
+    clip-path: polygon(0 78%, 14% 36%, 27% 72%, 44% 18%,
+        62% 74%, 79% 30%, 100% 78%, 100% 100%, 0 100%);
+    opacity: .88;
+    z-index: 2;
+}
+
+/* PRADO NATURAL, PASTO NOCTURNO Y JARDÍN DE FLORES A LOS LADOS */
+
+.meadow-surroundings {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.meadow-hill {
+    position: absolute;
+    bottom: 0;
+    height: 31%;
+    background:
+        radial-gradient(ellipse at 45% 15%, rgba(92, 146, 98, 0.34), transparent 62%),
+        linear-gradient(180deg, #274233 0%, #182b24 45%, #0d1818 100%);
+    box-shadow: inset 0 6px 18px rgba(145, 200, 148, 0.14);
+}
+
+.meadow-hill.left {
+    left: -4%;
+    width: 48%;
+    border-radius: 55% 75% 0 0 / 36% 48% 0 0;
+}
+
+.meadow-hill.right {
+    right: -4%;
+    width: 48%;
+    border-radius: 75% 55% 0 0 / 48% 36% 0 0;
+}
+
+.grass-blades {
+    position: absolute;
+    bottom: 0;
+    height: 28%;
+    width: 42%;
+    background-image:
+        repeating-linear-gradient(78deg, transparent 0 9px, rgba(84, 148, 92, 0.22) 9px 11px),
+        repeating-linear-gradient(102deg, transparent 0 13px, rgba(56, 108, 68, 0.25) 13px 15px);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+}
+
+.grass-blades.left {
+    left: 0;
+    clip-path: ellipse(92% 85% at 15% 95%);
+}
+
+.grass-blades.right {
+    right: 0;
+    clip-path: ellipse(92% 85% at 85% 95%);
+}
+
+.wild-foliage {
+    position: absolute;
+    bottom: 23%;
+    background:
+        radial-gradient(circle at 30% 35%, rgba(96, 154, 102, 0.45), transparent 55%),
+        linear-gradient(180deg, #2b4a38 0%, #162821 100%);
+    border-radius: 58% 42% 35% 30% / 65% 60% 25% 25%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.wild-foliage.f1 { left: 2%; width: 110px; height: 42px; }
+.wild-foliage.f2 { left: 11%; bottom: 21.5%; width: 82px; height: 32px; border-radius: 42% 58% 30% 35%; }
+.wild-foliage.f3 { right: 2%; width: 110px; height: 42px; border-radius: 42% 58% 30% 35%; }
+.wild-foliage.f4 { right: 11%; bottom: 21.5%; width: 82px; height: 32px; }
+
+.wild-flower {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff3b0 28%, #f2a6d8 34%, #d978be 100%);
+    box-shadow:
+        11px 6px 0 -1px #f8d8e8,
+        -10px 8px 0 -1px #d7b2ff,
+        6px -9px 0 -1.5px #fff5c4,
+        -14px -4px 0 -1.5px #f4b6dc,
+        0 0 8px rgba(255, 224, 165, 0.35);
+    animation: flowerBreeze 3.6s ease-in-out infinite alternate;
+}
+
+.wild-flower.wf1 { bottom: 24%; left: 6%; animation-delay: 0s; }
+.wild-flower.wf2 { bottom: 20%; left: 15%; transform: scale(1.15); animation-delay: .6s; }
+.wild-flower.wf3 { bottom: 15%; left: 9%; transform: scale(1.25); animation-delay: 1.2s; }
+.wild-flower.wf4 { bottom: 11%; left: 21%; transform: scale(1.3); animation-delay: .4s; }
+.wild-flower.wf5 { bottom: 18%; left: 26%; transform: scale(0.95); animation-delay: 1.6s; }
+
+.wild-flower.wf6 { bottom: 24%; right: 6%; animation-delay: .3s; }
+.wild-flower.wf7 { bottom: 20%; right: 15%; transform: scale(1.15); animation-delay: .9s; }
+.wild-flower.wf8 { bottom: 15%; right: 9%; transform: scale(1.25); animation-delay: 1.4s; }
+.wild-flower.wf9 { bottom: 11%; right: 21%; transform: scale(1.3); animation-delay: .7s; }
+.wild-flower.wf10 { bottom: 18%; right: 26%; transform: scale(0.95); animation-delay: 1.9s; }
+
+@keyframes flowerBreeze {
+    from { transform: translateX(0) rotate(-3deg); }
+    to { transform: translateX(2px) rotate(3deg); }
+}
+
+.meadow-firefly {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff2b2;
+    box-shadow: 0 0 8px #ffd978, 0 0 14px rgba(255, 214, 112, 0.6);
+    animation: fireflyDrift 4.2s ease-in-out infinite alternate;
+}
+
+.meadow-firefly.ff1 { bottom: 27%; left: 12%; animation-delay: 0s; }
+.meadow-firefly.ff2 { bottom: 22%; left: 22%; animation-delay: 1.1s; }
+.meadow-firefly.ff3 { bottom: 27%; right: 12%; animation-delay: .7s; }
+.meadow-firefly.ff4 { bottom: 22%; right: 22%; animation-delay: 1.8s; }
+
+@keyframes fireflyDrift {
+    from { transform: translate(0, 0); opacity: 0.45; }
+    to { transform: translate(4px, -8px); opacity: 0.95; }
+}
+
+/* SUELO Y CAMINO / ALFOMBRA HACIA EL CASTILLO AL FONDO */
+
+.ground-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 29%;
+    z-index: 2;
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(84, 134, 92, 0.26), transparent 65%),
+        linear-gradient(180deg, #1d312a 0%, #101b1b 100%);
+    border-top: 1px solid rgba(164, 206, 158, 0.22);
+}
+
+.castle-path {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(880px, 100vw);
+    height: 29%;
+    z-index: 5;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            180deg,
+            rgba(255, 224, 158, 0.16) 0 3px,
+            transparent 3px 22px
+        ),
+        linear-gradient(
+            180deg,
+            rgba(195, 146, 92, 0.36) 0%,
+            rgba(116, 70, 136, 0.48) 55%,
+            rgba(46, 21, 68, 0.75) 100%
+        );
+    clip-path: polygon(43% 0%, 57% 0%, 88% 100%, 12% 100%);
+    border-top: 1px solid rgba(255, 226, 165, 0.5);
+}
+
+.royal-carpet {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(560px, 84vw);
+    height: 28.5%;
+    z-index: 6;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 226, 154, 0.9) 0 4px,
+            transparent 4px calc(100% - 4px),
+            rgba(255, 226, 154, 0.9) calc(100% - 4px) 100%
+        ),
+        linear-gradient(
+            180deg,
+            #c278bf 0%,
+            #934ba4 42%,
+            #662b80 100%
+        );
+    clip-path: polygon(46.8% 0%, 53.2% 0%, 73% 100%, 27% 100%);
+    box-shadow: 0 0 26px rgba(242, 192, 124, 0.4);
+}
+
+.royal-carpet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent 0 18px,
+        rgba(255, 235, 185, 0.24) 18px 20px
+    );
+}
+
+/* GRAN CASTILLO PUNTUDO ESTILO HERMANOS GRIMM */
+
+.castle {
+    position: absolute;
+    width: min(820px, 97vw);
+    height: 390px;
+    left: 50%;
+    bottom: 24.5%;
+    transform: translateX(-50%) scale(0.98);
+    transform-origin: center bottom;
+    z-index: 3;
+    filter: drop-shadow(0 0 26px rgba(240, 190, 118, 0.3));
+}
+
+.castle-wall {
+    position: absolute;
+    width: 74%;
+    height: 53%;
+    left: 13%;
+    bottom: 0;
+    background:
+        repeating-linear-gradient(0deg,
+            transparent 0 34px,
+            rgba(31,15,38,.42) 35px 37px),
+        linear-gradient(90deg, #4b3159, #b589a6 48%, #523263);
+    border: 3px solid #e6c48c;
+    box-shadow: 0 0 40px rgba(224, 162, 85, 0.68);
+}
+
+.castle-wall::before {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    top: -18px;
+    height: 20px;
+    background: #d2ae82;
+    clip-path: polygon(0 100%, 0 0, 8% 0, 8% 45%,
+        16% 45%, 16% 0, 24% 0, 24% 45%,
+        32% 45%, 32% 0, 40% 0, 40% 45%,
+        48% 45%, 48% 0, 56% 0, 56% 45%,
+        64% 45%, 64% 0, 72% 0, 72% 45%,
+        80% 45%, 80% 0, 88% 0, 88% 45%,
+        100% 45%, 100% 100%);
+}
+
+/* Balcones reales en el castillo */
+.castle-balcony {
+    position: absolute;
+    bottom: 47%;
+    width: 48px;
+    height: 18px;
+    z-index: 4;
+    border-bottom: 3px solid #f2cf8d;
+    border-left: 2px solid #f2cf8d;
+    border-right: 2px solid #f2cf8d;
+    border-radius: 0 0 6px 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 227, 165, 0.85) 0 3px,
+        transparent 3px 8px
+    );
+    box-shadow: 0 0 12px rgba(255, 214, 128, 0.45);
+}
+
+.castle-balcony::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 24px;
+    border-radius: 14px 14px 0 0;
+    background: #ffe39e;
+    box-shadow: 0 0 14px #ffc95c;
+}
+
+.castle-balcony.left-balcony {
+    left: 24%;
+}
+
+.castle-balcony.right-balcony {
+    right: 24%;
+}
+
+.castle-balcony.upper-balcony {
+    bottom: 69%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.88);
+}
+
+/* Torres altas y puntiagudas estilo cuentos de los Hermanos Grimm */
+.tower {
+    position: absolute;
+    bottom: 24%;
+    width: 12.5%;
+    height: 62%;
+    background: linear-gradient(90deg, #4b3154, #b794ac, #4b3154);
+    border: 3px solid #e5c69b;
+    box-shadow: 0 0 22px rgba(240,192,116,.3);
+}
+
+.tower::before {
+    content: "";
+    position: absolute;
+    top: -46%;
+    left: -18%;
+    width: 136%;
+    height: 48%;
+    background: linear-gradient(135deg, #ecc577, #834794 55%, #3c1f4a);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    filter: drop-shadow(0 0 10px rgba(255, 216, 132, 0.45));
+}
+
+.tower::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 34%;
+    width: 32%;
+    height: 20%;
+    border-radius: 50% 50% 0 0;
+    background: #ffe39e;
+    box-shadow: 0 0 18px #ffc95c;
+}
+
+.tower-outer-left {
+    left: 3.5%;
+    bottom: 18%;
+    height: 54%;
+    width: 11%;
+}
+
+.tower-outer-right {
+    right: 3.5%;
+    bottom: 18%;
+    height: 54%;
+    width: 11%;
+}
+
+.tower-left {
+    left: 14.5%;
+    height: 68%;
+}
+
+.tower-right {
+    right: 14.5%;
+    height: 68%;
+}
+
+.tower-center-left {
+    left: 29%;
+    height: 82%;
+    width: 12.5%;
+}
+
+.tower-center-right {
+    right: 29%;
+    height: 82%;
+    width: 12.5%;
+}
+
+.tower-center {
+    left: 43%;
+    bottom: 40%;
+    height: 84%;
+    width: 14%;
+    z-index: -1;
+}
+
+.window {
+    position: absolute;
+    width: 24px;
+    height: 40px;
+    border-radius: 50% 50% 0 0;
+    background: #ffe0a0;
+    box-shadow: 0 0 18px #ffc75e;
+    bottom: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ENTRADA, ESCALINATA E INTERIOR MÁGICO AL FONDO AL ABRIR LA PUERTA */
+
+.stairs {
+    position: absolute;
+    bottom: -2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44%;
+    height: 25%;
+    background: repeating-linear-gradient(
+        0deg,
+        #d4b58c 0 12px,
+        #654d69 13px 17px
+    );
+    clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 0 12px #e7b96d);
+}
+
+.door-frame {
+    position: absolute;
+    z-index: 5;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22%;
+    height: 44%;
+    border: 10px solid #dfb976;
+    border-bottom: 0;
+    border-radius: 100px 100px 0 0;
+    background: #180c25;
+    overflow: hidden;
+    box-shadow: 0 0 25px #ffcf7a;
+    perspective: 700px;
+}
+
+/* Salón real iluminado que se ve al fondo cuando se abre la puerta */
+.castle-interior {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 1.5s ease, transform 2.2s ease;
+    background:
+        radial-gradient(circle at 50% 22%, #fffbe0 0%, #ffd57a 24%, #b56cd6 56%, #2f124a 100%);
+}
+
+.scene.open .castle-interior {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Escalinata interior y pasillo profundo */
+.interior-hallway {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 78%;
+    height: 68%;
+    background:
+        repeating-linear-gradient(
+            180deg,
+            rgba(255, 245, 205, 0.85) 0 5px,
+            rgba(186, 128, 72, 0.75) 5px 9px
+        );
+    clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+    box-shadow: 0 0 22px rgba(255, 232, 165, 0.9);
+}
+
+/* Columnas reales a los lados del salón interior */
+.interior-pillars {
+    position: absolute;
+    inset: 14% 12% 0;
+    border-left: 4px solid rgba(255, 232, 168, 0.85);
+    border-right: 4px solid rgba(255, 232, 168, 0.85);
+    border-top: 3px solid rgba(255, 232, 168, 0.7);
+    border-radius: 45px 45px 0 0;
+    box-shadow: inset 0 0 18px rgba(255, 244, 195, 0.75);
+}
+
+/* Candelabro brillante en lo alto del salón al fondo */
+.interior-chandelier {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 16px;
+    border-bottom: 2px solid #fff3c4;
+    border-radius: 0 0 18px 18px;
+    background: radial-gradient(circle, #ffffff 18%, #ffe18c 55%, transparent 80%);
+    box-shadow:
+        0 0 16px #fff6c9,
+        -10px 4px 8px #ffe49a,
+        10px 4px 8px #ffe49a;
+    animation: chandelierGlow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes chandelierGlow {
+    from { filter: brightness(0.95); }
+    to { filter: brightness(1.3); }
+}
+
+.door {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(90deg,
+        transparent 0 15px, rgba(255,219,157,.2) 16px 18px),
+        linear-gradient(90deg, #43204e, #a16b45, #4a2450);
+    border: 3px solid #e8c47e;
+    transition: transform 2.4s cubic-bezier(.65,0,.25,1);
+    transform-origin: left center;
+}
+
+.door.left { left: 0; }
+
+.door.right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.scene.open .door.left {
+    transform: perspective(500px) rotateY(-108deg);
+}
+
+.scene.open .door.right {
+    transform: perspective(500px) rotateY(108deg);
+}
+
+.door-light {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(255, 250, 214, 0.85), rgba(244, 186, 92, 0.35) 45%, transparent 80%);
+    opacity: 0;
+    transition: opacity 1.8s;
+    pointer-events: none;
+}
+
+.scene.open .door-light {
+    opacity: .9;
+}
+
+/* SALUDO DE JULY AL ABRIRSE LA PUERTA (DURA ~2 SEGUNDOS Y DESAPARECE) */
+
+.door-welcome-greeting {
+    position: absolute;
+    z-index: 28;
+    bottom: 35%;
+    left: 50%;
+    transform: translateX(-50%) translateY(14px) scale(0.95);
+    width: min(520px, 90vw);
+    padding: 13px 20px;
+    border-radius: 20px;
+    border: 1.5px solid #ffe5a8;
+    background: linear-gradient(135deg, rgba(64, 27, 98, 0.95), rgba(24, 10, 44, 0.96));
+    color: #fff5d6;
+    font-size: clamp(13px, 2.6vw, 17px);
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 218, 140, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.door-welcome-greeting.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* PRINCESA RAPUNZEL - CAMINA DE ESPALDAS HACIA EL CASTILLO Y AL LLEGAR SE DA LA VUELTA DE FRENTE */
+
+.princess {
+    position: absolute;
+    z-index: 8;
+    bottom: 3%;
+    left: 50%;
+    width: 114px;
+    height: 208px;
+    transform: translateX(-50%) translateY(0) scale(0.95);
+    transform-origin: center bottom;
+    animation: rapunzelWalkToDoor 5.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.6s forwards;
+}
+
+@keyframes rapunzelWalkToDoor {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(0.96);
+    }
+    55% {
+        transform: translateX(-50%) translateY(-58px) scale(0.76);
+    }
+    85% {
+        transform: translateX(-50%) translateY(-102px) scale(0.62);
+    }
+    92% {
+        transform: translateX(-50%) translateY(-106px) scaleX(0.14) scaleY(0.60);
+    }
+    100% {
+        transform: translateX(-50%) translateY(-108px) scale(0.58);
+    }
+}
+
+.princess-hair {
+    position: absolute;
+    top: 10px;
+    left: 28px;
+    width: 56px;
+    height: 126px;
+    z-index: 6;
+    border-radius: 52% 52% 40% 40%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 248, 198, 0.32) 0 4px,
+            rgba(182, 120, 22, 0.24) 4px 8px
+        ),
+        linear-gradient(
+            90deg,
+            #c6891f,
+            #ffe578 24%,
+            #fff7bd 50%,
+            #e8ac2b 76%,
+            #b47718
+        );
+    box-shadow:
+        inset 4px 0 6px rgba(255,252,216,.72),
+        0 0 13px rgba(255,224,115,.55),
+        3px 3px 8px rgba(0,0,0,.4);
+    animation: hairTurnToFront 5.6s ease-in-out 0.6s forwards;
+}
+
+@keyframes hairTurnToFront {
+    0%, 91.9% {
+        z-index: 6;
+        height: 126px;
+    }
+    92%, 100% {
+        z-index: 3;
+        height: 118px;
+    }
+}
+
+.princess-hair::before,
+.princess-hair::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    width: 12px;
+    height: 96px;
+    border-radius: 45% 45% 50% 50%;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #fff5ad 0 6px,
+            #f5c036 7px 11px,
+            #c8891d 12px 15px
+        );
+    box-shadow:
+        0 0 8px rgba(255,226,120,.45),
+        1px 2px 4px rgba(0,0,0,.35);
+}
+
+.princess-hair::before {
+    left: -7px;
+    transform: rotate(6deg);
+}
+
+.princess-hair::after {
+    right: -7px;
+    transform: rotate(-6deg);
+}
+
+.rapunzel-braid {
+    position: absolute;
+    top: 42px;
+    left: 49.5px;
+    right: auto;
+    width: 15px;
+    height: 146px;
+    z-index: 7;
+    border-radius: 12px 12px 20px 20px;
+    background:
+        repeating-linear-gradient(
+            155deg,
+            #fff4a6 0 6px,
+            #edb22a 7px 12px,
+            #b97c18 13px 18px
+        );
+    box-shadow:
+        0 0 10px rgba(255,225,115,.55),
+        2px 3px 6px rgba(0,0,0,.4);
+    transform-origin: top center;
+    animation:
+        braidSway .45s infinite alternate,
+        braidTurnToFront 5.6s ease-in-out 0.6s forwards;
+}
+
+@keyframes braidTurnToFront {
+    0%, 91.9% {
+        top: 42px;
+        left: 49.5px;
+        height: 146px;
+        z-index: 7;
+    }
+    92%, 100% {
+        top: 52px;
+        left: 94px;
+        height: 138px;
+        z-index: 2;
+    }
+}
+
+.rapunzel-braid::before {
+    content: "✿";
+    position: absolute;
+    top: 26px;
+    left: -2px;
+    font-size: 11px;
+    color: #e4b5ff;
+    text-shadow: 0 0 6px #d49bff;
+}
+
+.rapunzel-braid::after {
+    content: "✦";
+    position: absolute;
+    bottom: 6px;
+    left: 1px;
+    font-size: 11px;
+    color: #fff2a6;
+    text-shadow: 0 0 6px #ffd966;
+}
+
+@keyframes braidSway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(5deg); }
+}
+
+.princess-head {
+    position: absolute;
+    top: 20px;
+    left: 41px;
+    width: 31px;
+    height: 36px;
+    z-index: 4;
+    border-radius: 48% 48% 44% 44%;
+    background:
+        radial-gradient(circle at 24% 66%, rgba(235, 130, 145, 0.42) 0 5px, transparent 6px),
+        radial-gradient(circle at 76% 66%, rgba(235, 130, 145, 0.42) 0 5px, transparent 6px),
+        linear-gradient(
+            90deg,
+            #dca37e,
+            #fbe0c6 46%,
+            #ecc09d
+        );
+    box-shadow:
+        inset 0 -3px 5px rgba(190, 125, 95, 0.25),
+        1px 2px 5px rgba(0,0,0,.28);
+}
+
+.princess-head::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    width: 6px;
+    height: 2px;
+    border-radius: 4px;
+    background: #b97d22;
+    box-shadow: 14px 0 0 #b97d22;
+    opacity: 0.8;
+}
+
+.princess-head::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 11px;
+    width: 9px;
+    height: 4px;
+    border-bottom: 2px solid #c96d78;
+    border-radius: 0 0 8px 8px;
+}
+
+.princess-eyes {
+    position: absolute;
+    top: 33px;
+    left: 45px;
+    width: 23px;
+    height: 7px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    animation: faceRevealOnTurn 5.6s linear 0.6s forwards;
+}
+
+.princess-eye {
+    position: relative;
+    width: 7.5px;
+    height: 5.2px;
+    border-radius: 62% 62% 55% 55%;
+    background: #fffdf9;
+    border-top: 1.4px solid #3d241c;
+    border-bottom: 0.8px solid rgba(155, 105, 85, 0.45);
+    overflow: hidden;
+    box-shadow: 0 0.5px 1px rgba(45, 25, 18, 0.25);
+}
+
+.princess-eye::before {
+    content: "";
+    position: absolute;
+    top: 0.6px;
+    left: 1.8px;
+    width: 3.8px;
+    height: 3.8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 55% 55%, #c88a52 15%, #9e6232 75%, #6e3f1b 100%);
+    box-shadow: inset 0 0 0 1px #4a2810;
+}
+
+.princess-eye::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 2.3px;
+    width: 1.5px;
+    height: 1.5px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.princess-nose {
+    position: absolute;
+    top: 39px;
+    left: 55px;
+    width: 3px;
+    height: 5px;
+    z-index: 5;
+    border-right: 1.4px solid rgba(180, 118, 88, 0.75);
+    border-bottom: 1.2px solid rgba(180, 118, 88, 0.65);
+    border-radius: 0 0 4px 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: faceRevealOnTurn 5.6s linear 0.6s forwards;
+}
+
+@keyframes faceRevealOnTurn {
+    0%, 91.9% {
+        opacity: 0;
+    }
+    92%, 100% {
+        opacity: 1;
+    }
+}
+
+.princess-neck {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 13px;
+    height: 17px;
+    z-index: 3;
+    background: linear-gradient(90deg, #dca37e, #f8d4b4, #dca37e);
+    border-radius: 5px;
+}
+
+.princess-body {
+    position: absolute;
+    top: 59px;
+    left: 38px;
+    width: 37px;
+    height: 54px;
+    z-index: 4;
+    border-radius: 14px 14px 8px 8px;
+    background:
+        linear-gradient(
+            90deg,
+            #9d6bb8,
+            #ecd5ff 28%,
+            #d6b3f0 58%,
+            #8b59a8
+        );
+    box-shadow:
+        inset 0 0 7px rgba(255,255,255,.65),
+        0 2px 5px rgba(0,0,0,.3);
+}
+
+.princess-body::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 11px;
+    width: 15px;
+    height: 26px;
+    border-left: 1.5px solid rgba(255,244,198,.85);
+    border-right: 1.5px solid rgba(255,244,198,.85);
+    background: repeating-linear-gradient(
+        180deg,
+        transparent 0 4px,
+        rgba(255,244,198,.85) 4px 6px
+    );
+    border-radius: 30%;
+    animation: corsetTurnToFront 5.6s linear 0.6s forwards;
+}
+
+@keyframes corsetTurnToFront {
+    0%, 91.9% {
+        top: 8px;
+        left: 11px;
+        width: 15px;
+        height: 26px;
+        border-radius: 30%;
+        background: repeating-linear-gradient(
+            180deg,
+            transparent 0 4px,
+            rgba(255,244,198,.85) 4px 6px
+        );
+    }
+    92%, 100% {
+        top: 5px;
+        left: 8px;
+        width: 21px;
+        height: 30px;
+        border-radius: 50%;
+        background: transparent;
+    }
+}
+
+.arm {
+    position: absolute;
+    top: 65px;
+    width: 8px;
+    height: 48px;
+    z-index: 5;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #dca480,
+        #f8d4b5,
+        #dca480
+    );
+    transform-origin: top center;
+}
+
+.arm.left {
+    left: 32px;
+    transform: rotate(13deg);
+    animation: armSwingLeft .42s infinite alternate, armStopOnArrival 5.6s linear 0.6s forwards;
+}
+
+.arm.right {
+    right: 30px;
+    transform: rotate(-13deg);
+    animation: armSwingRight .42s infinite alternate, armStopOnArrival 5.6s linear 0.6s forwards;
+}
+
+@keyframes armSwingLeft {
+    from { transform: rotate(8deg); }
+    to { transform: rotate(18deg); }
+}
+
+@keyframes armSwingRight {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(-8deg); }
+}
+
+@keyframes armStopOnArrival {
+    0%, 91.9% {
+        animation-play-state: running;
+    }
+    92%, 100% {
+        animation-play-state: paused;
+    }
+}
+
+.arm::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0.5px;
+    width: 7.5px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f2c4a2;
+}
+
+.princess-skirt {
+    position: absolute;
+    top: 100px;
+    left: 5px;
+    width: 104px;
+    height: 106px;
+    z-index: 3;
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(255,255,255,.9),
+            transparent 35%
+        ),
+        linear-gradient(
+            105deg,
+            #9864b5 0%,
+            #cfa8e8 18%,
+            #f8ecff 38%,
+            #e1c4f5 55%,
+            #b482cf 75%,
+            #8753a6 100%
+        );
+    clip-path: polygon(
+        34% 0,
+        66% 0,
+        77% 12%,
+        100% 100%,
+        0 100%,
+        23% 12%
+    );
+    filter:
+        drop-shadow(0 0 8px rgba(224,184,255,.7))
+        drop-shadow(0 0 15px rgba(255,228,150,.4));
+    transform-origin: top center;
+    animation: dressMove .45s infinite alternate;
+}
+
+.princess-skirt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            78deg,
+            transparent 20%,
+            rgba(255,255,255,.6) 32%,
+            transparent 43%,
+            rgba(255,255,255,.35) 58%,
+            transparent 70%
+        );
+}
+
+.princess-skirt::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 4px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,244,221,.9);
+    filter: blur(3px);
+}
+
+@keyframes dressMove {
+    from {
+        transform: skewX(-3deg) rotate(-1deg);
+    }
+    to {
+        transform: skewX(4deg) rotate(2deg);
+    }
+}
+
+.leg {
+    position: absolute;
+    top: 165px;
+    width: 8px;
+    height: 31px;
+    z-index: 2;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #dca480, #f7d0b0);
+    transform-origin: top center;
+    animation: legsRun .36s infinite alternate;
+}
+
+.scene.open .leg {
+    animation: none;
+    transform: rotate(0deg);
+}
+
+.scene.open .princess-skirt {
+    animation: none;
+    transform: skewX(0deg) rotate(0deg);
+}
+
+.leg.left {
+    left: 44px;
+}
+
+.leg.right {
+    left: 61px;
+    animation-delay: .18s;
+}
+
+@keyframes legsRun {
+    from { transform: rotate(-14deg); }
+    to { transform: rotate(14deg); }
+}
+
+.wing {
+    position: absolute;
+    top: 48px;
+    width: 38px;
+    height: 62px;
+    z-index: 5;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.85),
+        rgba(245,210,255,.55),
+        rgba(189,151,255,.2)
+    );
+    border: 1px solid rgba(255,239,255,.9);
+    border-radius: 90% 10% 90% 10%;
+    box-shadow: 0 0 10px rgba(239,207,255,.5);
+    animation:
+        wingMove .6s infinite alternate,
+        wingTurnToFront 5.6s linear 0.6s forwards;
+}
+
+@keyframes wingTurnToFront {
+    0%, 91.9% {
+        z-index: 5;
+    }
+    92%, 100% {
+        z-index: 1;
+    }
+}
+
+.wing.left {
+    left: 0;
+    transform-origin: right center;
+}
+
+.wing.right {
+    right: 0;
+    transform: scaleX(-1);
+    transform-origin: left center;
+}
+
+@keyframes wingMove {
+    to { transform: rotate(16deg) scaleY(.8); }
+}
+
+/* MUCHOS JUEGOS PIROTÉCNICOS DESDE EL CASTILLO AL ABRIR LA PUERTA */
+
+.castle-fireworks {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+}
+
+.scene.open .castle-fireworks {
+    display: block;
+}
+
+.firework {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffe8a3;
+    box-shadow:
+        0 -42px #ffe8a3,
+        30px -30px #dcaaff,
+        42px 0 #ffe8a3,
+        30px 30px #dcaaff,
+        0 42px #ffe8a3,
+        -30px 30px #dcaaff,
+        -42px 0 #ffe8a3,
+        -30px -30px #dcaaff,
+        0 -22px #ffffff,
+        16px -16px #ffd470,
+        16px 16px #ffd470,
+        -16px 16px #ffd470,
+        -16px -16px #ffd470;
+    opacity: 0;
+    animation: explode 1.45s ease-out infinite;
+}
+
+.firework.gold {
+    background: #fff3b8;
+    box-shadow:
+        0 -46px #ffe082,
+        33px -33px #fff4c2,
+        46px 0 #ffca57,
+        33px 33px #fff4c2,
+        0 46px #ffe082,
+        -33px 33px #fff4c2,
+        -46px 0 #ffca57,
+        -33px -33px #fff4c2,
+        0 -24px #ffffff,
+        18px -18px #ffe49a,
+        18px 18px #ffe49a,
+        -18px 18px #ffe49a,
+        -18px -18px #ffe49a;
+}
+
+.firework.rose {
+    background: #ffcce7;
+    box-shadow:
+        0 -44px #ff9ed2,
+        31px -31px #ffe7b3,
+        44px 0 #ff85c8,
+        31px 31px #e2b5ff,
+        0 44px #ff9ed2,
+        -31px 31px #ffe7b3,
+        -44px 0 #ff85c8,
+        -31px -31px #e2b5ff,
+        0 -22px #ffffff,
+        16px -16px #ffb8df,
+        16px 16px #ffb8df,
+        -16px 16px #ffb8df,
+        -16px -16px #ffb8df;
+}
+
+.firework.cyan {
+    background: #d8f6ff;
+    box-shadow:
+        0 -42px #9be7ff,
+        30px -30px #ffe8a3,
+        42px 0 #b8f0ff,
+        30px 30px #dcaaff,
+        0 42px #9be7ff,
+        -30px 30px #ffe8a3,
+        -42px 0 #b8f0ff,
+        -30px -30px #dcaaff,
+        0 -20px #ffffff,
+        15px -15px #c9f3ff,
+        15px 15px #c9f3ff,
+        -15px 15px #c9f3ff,
+        -15px -15px #c9f3ff;
+}
+
+/* Posiciones sobre las torres y el cielo del castillo */
+.firework.f1  { top: 17%; left: 50%; animation-delay: 0s; }
+.firework.f2  { top: 22%; left: 32%; animation-delay: .18s; }
+.firework.f3  { top: 22%; right: 32%; animation-delay: .32s; }
+.firework.f4  { top: 28%; left: 20%; animation-delay: .48s; }
+.firework.f5  { top: 28%; right: 20%; animation-delay: .64s; }
+.firework.f6  { top: 14%; left: 40%; animation-delay: .8s; }
+.firework.f7  { top: 14%; right: 40%; animation-delay: .95s; }
+.firework.f8  { top: 34%; left: 13%; animation-delay: 1.1s; }
+.firework.f9  { top: 34%; right: 13%; animation-delay: 1.25s; }
+.firework.f10 { top: 25%; left: 45%; animation-delay: .55s; }
+
+@keyframes explode {
+    0% { opacity: 0; transform: scale(.12); }
+    22% { opacity: 1; transform: scale(.82); }
+    100% { opacity: 0; transform: scale(1.75); }
+}
+
+/* LLUVIA DE SOBRES */
+
+#envelope-rain {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.envelope {
+    position: absolute;
+    top: -55px;
+    width: 34px;
+    height: 25px;
+    border: 1.5px solid #fff1c7;
+    border-radius: 4px;
+    opacity: .95;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #fff4d5 0%,
+        #f5d58f 35%,
+        #d9a94e 70%,
+        #a8752f 100%
+    );
+    box-shadow:
+        0 0 7px rgba(255,224,157,.95),
+        0 0 17px rgba(255,194,91,.65),
+        inset 0 1px 5px rgba(255,255,255,.9),
+        inset 0 -3px 5px rgba(117,70,26,.35);
+    animation: fall linear forwards, envelopeGlow 1.8s ease-in-out infinite alternate;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 14px solid #fff0c5;
+    filter: drop-shadow(0 1px 2px rgba(105,65,25,.45));
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-bottom: 14px solid rgba(255,238,196,.8);
+}
+
+@keyframes envelopeGlow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.35); }
+}
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(-15deg);
+        opacity: 0;
+    }
+    12% { opacity: 1; }
+    50% {
+        transform: translate3d(40px, 55vh, 0) rotate(190deg);
+    }
+    100% {
+        transform: translate3d(80px, 110vh, 0) rotate(420deg);
+        opacity: .1;
+    }
+}
+
+/* TEXTOS DE LA ESCENA 1 - COMPACTO Y ARRIBA PARA DESPEJAR EL CASTILLO */
+
+.invitation-text {
+    position: absolute;
+    z-index: 25;
+    top: 1.8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(460px, 86%);
+    padding: 10px 14px 12px;
+    text-align: center;
+    border: 1.5px solid rgba(255,224,174,.65);
+    border-radius: 16px;
+    background: linear-gradient(
+        180deg,
+        rgba(15,5,29,.84),
+        rgba(27,9,45,.82),
+        rgba(24,8,39,.78)
+    );
+    box-shadow:
+        0 8px 22px rgba(0,0,0,.6),
+        0 0 14px rgba(255,210,137,.16),
+        inset 0 0 16px rgba(255,218,159,.08);
+    backdrop-filter: blur(7px);
+}
+
+.invitation-text .eyebrow {
+    color: #fff0c9;
+    letter-spacing: 3.5px;
+    font-size: clamp(9px, 1.5vw, 11px);
+    font-weight: bold;
+    text-shadow:
+        0 2px 3px #000,
+        0 0 8px rgba(255,220,150,.5);
+}
+
+.invitation-text h1 {
+    margin-top: 4px;
+    font-size: clamp(24px, 5vw, 38px);
+    line-height: 1.05;
+    letter-spacing: 3px;
+    color: #fff0bd;
+    -webkit-text-stroke: .5px #ffffff;
+    text-shadow:
+        0 2px 3px #24102c,
+        0 0 10px rgba(255,210,126,.95),
+        0 0 20px rgba(230,167,75,.75);
+}
+
+.invitation-text h2 {
+    margin-top: 4px;
+    font-size: clamp(14px, 2.8vw, 20px);
+    line-height: 1.2;
+    font-weight: normal;
+    color: #ffffff;
+    text-shadow:
+        0 2px 4px #000,
+        0 0 8px rgba(255,255,255,.3);
+}
+
+.invitation-text .description {
+    margin-top: 4px;
+    color: #f6ebff;
+    font-size: clamp(11px, 1.9vw, 13px);
+    line-height: 1.35;
+    text-shadow:
+        0 1px 3px #000,
+        0 0 6px rgba(0,0,0,.75);
+}
+
+.invitation-text .guest-greeting {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 13px;
+    color: #ffffff;
+    font-size: clamp(11px, 1.9vw, 13px);
+    font-weight: bold;
+    border: 1px solid #ffe3a5;
+    border-radius: 24px;
+    background: rgba(91,43,122,.88);
+    box-shadow:
+        0 0 12px rgba(218,175,255,.22),
+        inset 0 0 6px rgba(255,255,255,.1);
+    text-shadow:
+        0 1px 2px #1b0927,
+        0 0 4px #1b0927;
+}
+
+/* BOTÓN ESCENA 1 */
+
+.enter-button {
+    position: absolute;
+    z-index: 30;
+    bottom: 4.8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(350px, 88%);
+    padding: 18px 20px;
+    border: 2px solid #f8d99c;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #713b94, #32134e);
+    color: #fff9ed;
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 2.5vw, 15px);
+    letter-spacing: 1.2px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px #170b25;
+    box-shadow:
+        0 0 15px rgba(209,163,255,.5),
+        0 5px 18px rgba(0,0,0,.5),
+        inset 0 1px 5px rgba(255,255,255,.2);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter-button:hover {
+    transform: translateX(-50%) scale(1.06);
+    background: linear-gradient(135deg, #9659b9, #4c226d);
+    box-shadow: 0 0 35px #f7d58a;
+}
+
+.enter-button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 5px;
+}
+
+/* RESPONSIVE ESCENA 1 */
+
+@media(max-width: 600px) {
+    .castle {
+        width: 104vw;
+        height: 325px;
+        bottom: 24.5%;
+    }
+
+    .meadow-hill.left,
+    .meadow-hill.right {
+        width: 54%;
+        height: 29%;
+    }
+
+    .wild-foliage.f1, .wild-foliage.f3 { width: 76px; height: 32px; }
+    .wild-foliage.f2, .wild-foliage.f4 { width: 58px; height: 24px; }
+
+    .door-welcome-greeting {
+        bottom: 34%;
+        padding: 10px 14px;
+    }
+
+    @keyframes rapunzelWalkToDoor {
+        0% {
+            transform: translateX(-50%) translateY(0) scale(0.92);
+        }
+        55% {
+            transform: translateX(-50%) translateY(-54px) scale(0.72);
+        }
+        85% {
+            transform: translateX(-50%) translateY(-94px) scale(0.58);
+        }
+        92% {
+            transform: translateX(-50%) translateY(-98px) scaleX(0.14) scaleY(0.56);
+        }
+        100% {
+            transform: translateX(-50%) translateY(-100px) scale(0.54);
+        }
+    }
+
+    .moon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .invitation-text {
+        top: 1.5%;
+        width: 82%;
+        padding: 8px 10px 10px;
+        border-radius: 14px;
+    }
+
+    .invitation-text h1 {
+        letter-spacing: 2px;
+    }
+
+    .invitation-text h2 {
+        margin-top: 3px;
+    }
+
+    .invitation-text .description {
+        margin-top: 3px;
+    }
+
+    .invitation-text .guest-greeting {
+        margin-top: 6px;
+        padding: 4px 10px;
+    }
+
+    .door-frame {
+        width: 26%;
+    }
+
+    .enter-button {
+        bottom: 3.8%;
+    }
+
+    .envelope {
+        width: 29px;
+        height: 22px;
+    }
+
+    .envelope::before {
+        border-left-width: 13px;
+        border-right-width: 13px;
+        border-top-width: 12px;
+    }
+
+    .envelope::after {
+        border-left-width: 13px;
+        border-right-width: 13px;
+        border-bottom-width: 12px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   ESCENA 2 - UNA HISTORIA, MIL RECUERDOS
+   REORGANIZACIÓN PROFESIONAL + MÁS PIROTECNIA
+   ========================================= */
+
+#scene2 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 18%, rgba(242, 198, 128, 0.2), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, #5b3668, transparent 68%),
+        linear-gradient(160deg, #130a24 0%, #2d193f 54%, #140b24 100%);
+    color: #fff;
+    z-index: 100;
+    text-align: center;
+    padding: 32px 16px 26px;
+}
+
+#scene2.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene2-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, #fff1cf 90%, transparent),
+        radial-gradient(2px 2px at 80% 15%, #f7d99f 90%, transparent),
+        radial-gradient(2px 2px at 25% 65%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 90% 75%, #f7d99f 90%, transparent),
+        radial-gradient(2px 2px at 55% 35%, #fff1cf 90%, transparent),
+        radial-gradient(2px 2px at 38% 52%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 72% 84%, #fff5d6 90%, transparent);
+    animation: scene2Twinkle 3s infinite alternate;
+}
+
+@keyframes scene2Twinkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+#envelope-rain-scene2 {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* FUEGOS ARTIFICIALES ESCENA 2 (ABUNDANTES Y VARIADOS) */
+
+.scene2-firework {
+    position: fixed;
+    z-index: 2;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: #ffe49a;
+    box-shadow:
+        0 -32px #ffe49a,
+        22px -22px #dcaaff,
+        32px 0 #ffe49a,
+        22px 22px #dcaaff,
+        0 32px #ffe49a,
+        -22px 22px #dcaaff,
+        -32px 0 #ffe49a,
+        -22px -22px #dcaaff,
+        0 -16px #ffffff,
+        16px 0 #ffd166,
+        0 16px #ffffff,
+        -16px 0 #ffd166;
+    animation: scene2Explode 1.6s ease-out infinite;
+}
+
+.scene2-firework.gold {
+    background: #fff3b8;
+    box-shadow:
+        0 -34px #ffe082,
+        24px -24px #fff4c2,
+        34px 0 #ffca57,
+        24px 24px #fff4c2,
+        0 34px #ffe082,
+        -24px 24px #fff4c2,
+        -34px 0 #ffca57,
+        -24px -24px #fff4c2,
+        0 -18px #ffffff,
+        13px -13px #ffe49a,
+        13px 13px #ffe49a,
+        -13px 13px #ffe49a,
+        -13px -13px #ffe49a;
+}
+
+.scene2-firework.rose {
+    background: #ffcce7;
+    box-shadow:
+        0 -32px #ff9ed2,
+        22px -22px #ffe7b3,
+        32px 0 #ff85c8,
+        22px 22px #e2b5ff,
+        0 32px #ff9ed2,
+        -22px 22px #ffe7b3,
+        -32px 0 #ff85c8,
+        -22px -22px #e2b5ff,
+        0 -16px #ffffff,
+        12px -12px #ffb8df,
+        12px 12px #ffb8df,
+        -12px 12px #ffb8df,
+        -12px -12px #ffb8df;
+}
+
+.scene2-firework.one { top: 12%; left: 12%; animation-delay: 0s; }
+.scene2-firework.two { top: 16%; right: 12%; animation-delay: .35s; }
+.scene2-firework.three { top: 34%; left: 7%; animation-delay: .7s; }
+.scene2-firework.four { top: 38%; right: 7%; animation-delay: 1.05s; }
+.scene2-firework.five { top: 56%; left: 10%; animation-delay: .5s; }
+.scene2-firework.six { top: 60%; right: 10%; animation-delay: .85s; }
+.scene2-firework.seven { top: 76%; left: 15%; animation-delay: 1.2s; }
+.scene2-firework.eight { top: 80%; right: 15%; animation-delay: 1.4s; }
+.scene2-firework.nine { top: 22%; left: 26%; animation-delay: .95s; }
+.scene2-firework.ten { top: 24%; right: 26%; animation-delay: 1.15s; }
+.scene2-firework.eleven { top: 68%; left: 24%; animation-delay: .25s; }
+.scene2-firework.twelve { top: 70%; right: 24%; animation-delay: .6s; }
+
+@keyframes scene2Explode {
+    0% { opacity: 0; transform: scale(.15); }
+    25% { opacity: 1; transform: scale(.82); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+.scene2-content {
+    position: relative;
+    z-index: 3;
+    width: min(760px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 20px 18px;
+    border-radius: 28px;
+    border: 1.5px solid rgba(243, 212, 154, 0.45);
+    background: linear-gradient(
+        160deg,
+        rgba(37, 17, 54, 0.78),
+        rgba(16, 8, 30, 0.84)
+    );
+    box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(245, 206, 138, 0.16);
+    backdrop-filter: blur(6px);
+}
+
+.scene2-heading {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 22px;
+}
+
+.scene2-heading .eyebrow {
+    color: #f3d9a9;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 9px;
+}
+
+.scene2-heading h1 {
+    color: #f7dfb5;
+    font-size: clamp(25px, 6vw, 42px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255,216,157,.55);
+}
+
+.scene2-heading p {
+    color: #f7eadd;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+.july-photo-frame {
+    position: relative;
+    z-index: 3;
+    width: min(460px, 88vw);
+    aspect-ratio: 4 / 5;
+    padding: 9px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #fff4d8,
+        #d6ad6d,
+        #f8e5bd,
+        #a8753f
+    );
+    box-shadow:
+        0 0 18px rgba(255,224,171,.7),
+        0 0 45px rgba(220,171,111,.35),
+        0 15px 40px rgba(0,0,0,.55);
+}
+
+.july-photo-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 13px;
+    border: 2px solid rgba(255,255,255,.75);
+    background: #1a0c29;
+}
+
+.july-photo-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.scene2-message {
+    position: relative;
+    z-index: 3;
+    isolation: isolate;
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto 26px;
+    padding: 24px 26px;
+    border: 1.5px solid #f3d49a;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(44,20,62,.97),
+        rgba(17,8,32,.96)
+    );
+    box-shadow:
+        0 12px 32px rgba(0,0,0,.48),
+        0 0 22px rgba(255,220,165,.3),
+        inset 0 0 22px rgba(255,225,180,.08);
+    backdrop-filter: blur(8px);
+}
+
+.scene2-message::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,224,174,.35);
+    border-radius: 15px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.scene2-message p {
+    color: #fff6e8;
+    font-size: 15px;
+    line-height: 1.75;
+    text-shadow: 0 1px 3px rgba(0,0,0,.45);
+}
+
+.scene2-message strong {
+    display: block;
+    margin-top: 15px;
+    color: #ffe0a2;
+    font-size: 16px;
+    text-shadow: 0 0 10px rgba(255,211,130,.5);
+}
+
+.scene2-media-block {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 22px;
+    padding: 20px 16px 16px;
+    border-radius: 22px;
+    border: 1px solid rgba(243, 212, 154, 0.42);
+    background: rgba(18, 8, 32, 0.68);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+}
+
+.scene2-video-title {
+    position: relative;
+    z-index: 3;
+    color: #f7dfb5;
+    font-size: clamp(20px, 4vw, 27px);
+    margin: 0 auto 15px;
+    text-shadow: 0 0 12px rgba(255,216,157,.4);
+}
+
+.youtube-frame {
+    position: relative;
+    z-index: 3;
+    width: min(350px, 84vw);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto 14px;
+    padding: 7px;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        #fff0cb,
+        #c89b59,
+        #f8e5bd,
+        #9b6c3f
+    );
+    box-shadow:
+        0 0 16px rgba(255,224,171,.6),
+        0 12px 30px rgba(0,0,0,.5);
+}
+
+.youtube-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: #10091f;
+}
+
+.scene2-audio-notice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px auto 4px;
+    padding: 9px 16px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 224, 162, 0.72);
+    background: linear-gradient(135deg, rgba(102, 46, 148, 0.88), rgba(38, 15, 66, 0.92));
+    color: #fff3d1;
+    font-size: clamp(11.5px, 2.2vw, 13.5px);
+    line-height: 1.4;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 14px rgba(255, 214, 130, 0.35);
+    animation: noticePulse 2.1s ease-in-out infinite;
+}
+
+@keyframes noticePulse {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 214, 130, 0.3);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.025);
+        box-shadow: 0 7px 20px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 224, 150, 0.65);
+    }
+}
+
+.scene2-ending {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 22px;
+    padding: 15px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(246,218,174,.5);
+    background: rgba(18,8,32,.85);
+    color: #f6d69e;
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: 0 8px 22px rgba(0,0,0,.3);
+}
+
+.scene2-navigation {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    width: min(500px, 100%);
+    margin: 0 auto 12px;
+}
+
+.scene2-button {
+    min-width: 155px;
+    padding: 14px 20px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #76508b, #35184c);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 17px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.scene2-button.next {
+    background: linear-gradient(135deg, #e3bd7c, #a8733c);
+    color: #29152e;
+    border-color: #fff0c9;
+}
+
+.scene2-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(255,220,165,.5);
+}
+
+.scene2-button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+@media(max-width: 600px) {
+    #scene2 {
+        padding: 18px 10px 18px;
+    }
+
+    .scene2-content {
+        padding: 18px 10px 14px;
+        border-radius: 22px;
+    }
+
+    .scene2-heading {
+        margin-bottom: 16px;
+    }
+
+    .scene2-heading .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .scene2-heading p {
+        font-size: 13px;
+    }
+
+    .july-photo-frame {
+        width: min(420px, 90vw);
+        aspect-ratio: 4 / 5;
+        padding: 7px;
+        margin-bottom: 19px;
+    }
+
+    .scene2-message {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .scene2-message p {
+        font-size: 13px;
+    }
+
+    .scene2-message strong {
+        font-size: 14px;
+    }
+
+    .scene2-media-block {
+        padding: 14px 10px 12px;
+    }
+
+    .scene2-video-title {
+        font-size: 20px;
+    }
+
+    .youtube-frame {
+        width: min(330px, 86vw);
+        margin-bottom: 12px;
+    }
+
+    .scene2-ending {
+        font-size: 13px;
+        padding: 13px;
+    }
+
+    .scene2-navigation {
+        gap: 9px;
+    }
+
+    .scene2-button {
+        min-width: 130px;
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   ESCENA 3 - NUESTRA CELEBRACIÓN
+   ESTILOS ORIGINALES CONSERVADOS
+   ========================================= */
+
+#scene3 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    isolation: isolate;
+    z-index: 200;
+    padding: 30px 16px 25px;
+    color: #fff;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(177,125,224,.35), transparent 45%),
+        radial-gradient(ellipse at 10% 80%, rgba(118,65,158,.28), transparent 45%),
+        radial-gradient(ellipse at 90% 75%, rgba(211,166,91,.18), transparent 40%),
+        linear-gradient(160deg, #10091f 0%, #26133e 48%, #10091f 100%);
+}
+
+#scene3.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene3-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 12% 15%, #fff5d6 90%, transparent),
+        radial-gradient(2px 2px at 27% 38%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 42% 12%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 67% 24%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 88% 16%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 76% 57%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 18% 72%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 53% 83%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 94% 88%, #fff 90%, transparent);
+    animation: scene3Twinkle 3s infinite alternate;
+}
+
+@keyframes scene3Twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+#envelope-rain-scene3 {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scene3-firework {
+    position: fixed;
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: #ffe49a;
+    box-shadow:
+        0 -34px #ffe49a,
+        24px -24px #dcaaff,
+        34px 0 #ffe49a,
+        24px 24px #dcaaff,
+        0 34px #ffe49a,
+        -24px 24px #dcaaff,
+        -34px 0 #ffe49a,
+        -24px -24px #dcaaff;
+    animation: scene3Explode 1.8s ease-out infinite;
+}
+
+.scene3-firework.one {
+    top: 18%;
+    left: 13%;
+}
+
+.scene3-firework.two {
+    top: 24%;
+    right: 14%;
+    animation-delay: .7s;
+}
+
+.scene3-firework.three {
+    top: 66%;
+    left: 9%;
+    animation-delay: 1.2s;
+}
+
+.scene3-firework.four {
+    top: 72%;
+    right: 10%;
+    animation-delay: 1.6s;
+}
+
+@keyframes scene3Explode {
+    0% { opacity: 0; transform: scale(.1); }
+    25% { opacity: 1; transform: scale(.75); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+.scene3-content {
+    position: relative;
+    z-index: 3;
+    width: min(850px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.scene3-heading {
+    width: min(760px, 100%);
+    margin: 0 auto 25px;
+    animation: scene3Appear 1s ease both;
+}
+
+@keyframes scene3Appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scene3-eyebrow {
+    color: #f5d99f;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px rgba(255,220,150,.6);
+}
+
+.scene3-heading h1 {
+    color: #ffe7b3;
+    font-size: clamp(32px, 7vw, 55px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-shadow:
+        0 0 10px rgba(255,218,150,.8),
+        0 0 25px rgba(205,151,255,.45);
+}
+
+.scene3-heading > p:last-child {
+    max-width: 580px;
+    margin: 13px auto 0;
+    color: #f4e7ff;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.scene3-card {
+    position: relative;
+    isolation: isolate;
+    width: min(700px, 96%);
+    margin: 0 auto 25px;
+    padding: 32px 30px 28px;
+    border: 2px solid #d8b477;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(155,102,193,.22), transparent 65%),
+        linear-gradient(145deg, rgba(48,25,69,.97), rgba(17,8,32,.97));
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.55),
+        0 0 22px rgba(255,218,158,.28),
+        0 0 55px rgba(172,115,222,.2),
+        inset 0 0 28px rgba(255,224,174,.07);
+    animation: scene3CardGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes scene3CardGlow {
+    from {
+        box-shadow:
+            0 15px 45px rgba(0,0,0,.55),
+            0 0 18px rgba(255,218,158,.2),
+            0 0 40px rgba(172,115,222,.15),
+            inset 0 0 28px rgba(255,224,174,.07);
+    }
+    to {
+        box-shadow:
+            0 15px 45px rgba(0,0,0,.55),
+            0 0 30px rgba(255,218,158,.42),
+            0 0 65px rgba(172,115,222,.3),
+            inset 0 0 35px rgba(255,224,174,.12);
+    }
+}
+
+.scene3-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9px;
+    border: 1px solid rgba(246,216,164,.4);
+    border-radius: 19px;
+    pointer-events: none;
+}
+
+.scene3-decoration {
+    color: #f8d995;
+    font-size: 27px;
+    letter-spacing: 9px;
+    margin: 3px 0 17px;
+    text-shadow: 0 0 15px rgba(255,215,140,.8);
+}
+
+.scene3-date-label {
+    color: #f5d79c;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.scene3-date {
+    color: #fff0c9;
+    font-size: clamp(27px, 5.5vw, 43px);
+    font-weight: normal;
+    line-height: 1.35;
+    text-shadow:
+        0 0 12px rgba(255,216,146,.55),
+        0 0 24px rgba(192,145,236,.25);
+}
+
+.scene3-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 30px auto 25px;
+    width: 100%;
+}
+
+.scene3-detail {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    border: 1px solid rgba(226,190,132,.65);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(104,65,132,.45),
+        rgba(29,14,46,.8)
+    );
+    box-shadow:
+        0 7px 20px rgba(0,0,0,.25),
+        inset 0 0 15px rgba(255,226,174,.06);
+}
+
+.scene3-detail-icon {
+    font-size: 29px;
+    margin-bottom: 9px;
+    filter: drop-shadow(0 0 8px rgba(255,220,150,.6));
+}
+
+.scene3-detail-label {
+    color: #e8c78e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.scene3-detail-value {
+    color: #fff8e9;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.scene3-map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: min(340px, 100%);
+    margin: 0 auto 28px;
+    padding: 14px 20px;
+    border: 1.5px solid #ffe6ae;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #d9b36f, #9b663e);
+    color: #29152e;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    text-decoration: none;
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.35),
+        0 0 18px rgba(255,214,145,.25);
+    transition: .3s;
+}
+
+.scene3-map-button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 28px rgba(255,220,157,.65);
+}
+
+.scene3-map-button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+.scene3-countdown-container {
+    width: 100%;
+    padding: 23px 15px 20px;
+    border-top: 1px solid rgba(232,197,139,.45);
+    border-bottom: 1px solid rgba(232,197,139,.45);
+    background: rgba(13,6,25,.38);
+    border-radius: 18px;
+}
+
+.scene3-countdown-title {
+    color: #f9dfad;
+    font-size: clamp(17px, 3.5vw, 23px);
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(255,216,150,.45);
+}
+
+.scene3-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 510px;
+    margin: 0 auto;
+}
+
+.scene3-time-box {
+    min-width: 0;
+    padding: 15px 6px 12px;
+    border: 1px solid #d9b778;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #53346e, #21102f);
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.3),
+        inset 0 0 12px rgba(255,224,174,.08);
+}
+
+.scene3-time-box span {
+    display: block;
+    color: #ffe7b4;
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: bold;
+    line-height: 1.2;
+    text-shadow: 0 0 12px rgba(255,220,145,.6);
+    font-variant-numeric: tabular-nums;
+}
+
+.scene3-time-box small {
+    display: block;
+    margin-top: 7px;
+    color: #e9cda0;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.scene3-countdown-message {
+    margin-top: 19px;
+    color: #f8e7c8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.scene3-navigation {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    width: min(500px, 100%);
+    margin: 0 auto 20px;
+}
+
+.scene3-navigation button {
+    min-width: 155px;
+    padding: 14px 20px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #76508b, #35184c);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 17px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.scene3-navigation button:last-child {
+    background: linear-gradient(135deg, #e3bd7c, #a8733c);
+    color: #29152e;
+    border-color: #fff0c9;
+}
+
+.scene3-navigation button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(255,220,165,.5);
+}
+
+.scene3-navigation button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+@media(max-width: 600px) {
+
+    #scene3 {
+        padding: 22px 12px 20px;
+    }
+
+    .scene3-heading {
+        margin-bottom: 18px;
+    }
+
+    .scene3-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .scene3-heading > p:last-child {
+        font-size: 13px;
+        padding: 0 8px;
+    }
+
+    .scene3-card {
+        width: 100%;
+        padding: 25px 15px 22px;
+        border-radius: 22px;
+        margin-bottom: 20px;
+    }
+
+    .scene3-date-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .scene3-details {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        margin: 23px auto 20px;
+    }
+
+    .scene3-detail {
+        min-height: 115px;
+        padding: 14px 10px;
+    }
+
+    .scene3-detail-value {
+        font-size: 14px;
+    }
+
+    .scene3-map-button {
+        font-size: 12px;
+        padding: 13px 15px;
+        margin-bottom: 23px;
+    }
+
+    .scene3-countdown-container {
+        padding: 19px 8px 17px;
+    }
+
+    .scene3-countdown {
+        gap: 6px;
+    }
+
+    .scene3-time-box {
+        padding: 12px 3px 10px;
+        border-radius: 10px;
+    }
+
+    .scene3-time-box span {
+        font-size: clamp(21px, 7vw, 30px);
+    }
+
+    .scene3-time-box small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .scene3-countdown-message {
+        font-size: 12px;
+    }
+
+    .scene3-navigation {
+        gap: 9px;
+    }
+
+    .scene3-navigation button {
+        min-width: 130px;
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   ESCENA 4 - CONFIRMACIÓN Y DETALLES
+   ESTILOS ORIGINALES CONSERVADOS
+   ========================================= */
+
+#scene4 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    isolation: isolate;
+    z-index: 300;
+    padding: 30px 16px 25px;
+    color: #fff;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(177,125,224,.35), transparent 45%),
+        radial-gradient(ellipse at 10% 80%, rgba(118,65,158,.28), transparent 45%),
+        radial-gradient(ellipse at 90% 75%, rgba(211,166,91,.18), transparent 40%),
+        linear-gradient(160deg, #10091f 0%, #26133e 48%, #10091f 100%);
+}
+
+#scene4.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene4-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 14% 18%, #fff5d6 90%, transparent),
+        radial-gradient(2px 2px at 31% 42%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 52% 14%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 74% 26%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 89% 19%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 79% 60%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 20% 75%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 58% 85%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 92% 86%, #fff 90%, transparent);
+    animation: scene4Twinkle 3s infinite alternate;
+}
+
+@keyframes scene4Twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+#envelope-rain-scene4 {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scene4-firework {
+    position: fixed;
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: #ffe49a;
+    box-shadow:
+        0 -34px #ffe49a,
+        24px -24px #dcaaff,
+        34px 0 #ffe49a,
+        24px 24px #dcaaff,
+        0 34px #ffe49a,
+        -24px 24px #dcaaff,
+        -34px 0 #ffe49a,
+        -24px -24px #dcaaff;
+    animation: scene4Explode 1.8s ease-out infinite;
+}
+
+.scene4-firework.one {
+    top: 18%;
+    left: 13%;
+}
+
+.scene4-firework.two {
+    top: 24%;
+    right: 14%;
+    animation-delay: .7s;
+}
+
+.scene4-firework.three {
+    top: 66%;
+    left: 9%;
+    animation-delay: 1.2s;
+}
+
+.scene4-firework.four {
+    top: 72%;
+    right: 10%;
+    animation-delay: 1.6s;
+}
+
+@keyframes scene4Explode {
+    0% { opacity: 0; transform: scale(.1); }
+    25% { opacity: 1; transform: scale(.75); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+.scene4-content {
+    position: relative;
+    z-index: 3;
+    width: min(850px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.scene4-heading {
+    width: min(760px, 100%);
+    margin: 0 auto 25px;
+    animation: scene4Appear 1s ease both;
+}
+
+@keyframes scene4Appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scene4-eyebrow {
+    color: #f5d99f;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px rgba(255,220,150,.6);
+}
+
+.scene4-heading h1 {
+    color: #ffe7b3;
+    font-size: clamp(32px, 7vw, 55px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-shadow:
+        0 0 10px rgba(255,218,150,.8),
+        0 0 25px rgba(205,151,255,.45);
+}
+
+.scene4-heading > p:last-child {
+    max-width: 580px;
+    margin: 13px auto 0;
+    color: #f4e7ff;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.scene4-card {
+    position: relative;
+    isolation: isolate;
+    width: min(700px, 96%);
+    margin: 0 auto 25px;
+    padding: 32px 30px 28px;
+    border: 2px solid #d8b477;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(155,102,193,.22), transparent 65%),
+        linear-gradient(145deg, rgba(48,25,69,.97), rgba(17,8,32,.97));
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.55),
+        0 0 22px rgba(255,218,158,.28),
+        0 0 55px rgba(172,115,222,.2),
+        inset 0 0 28px rgba(255,224,174,.07);
+    animation: scene4CardGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes scene4CardGlow {
+    from {
+        box-shadow:
+            0 15px 45px rgba(0,0,0,.55),
+            0 0 18px rgba(255,218,158,.2),
+            0 0 40px rgba(172,115,222,.15),
+            inset 0 0 28px rgba(255,224,174,.07);
+    }
+    to {
+        box-shadow:
+            0 15px 45px rgba(0,0,0,.55),
+            0 0 30px rgba(255,218,158,.42),
+            0 0 65px rgba(172,115,222,.3),
+            inset 0 0 35px rgba(255,224,174,.12);
+    }
+}
+
+.scene4-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9px;
+    border: 1px solid rgba(246,216,164,.4);
+    border-radius: 19px;
+    pointer-events: none;
+}
+
+.scene4-decoration {
+    color: #f8d995;
+    font-size: 27px;
+    letter-spacing: 9px;
+    margin: 3px 0 17px;
+    text-shadow: 0 0 15px rgba(255,215,140,.8);
+}
+
+.scene4-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px auto 25px;
+    width: 100%;
+}
+
+.scene4-detail {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    border: 1px solid rgba(226,190,132,.65);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(104,65,132,.45),
+        rgba(29,14,46,.8)
+    );
+    box-shadow:
+        0 7px 20px rgba(0,0,0,.25),
+        inset 0 0 15px rgba(255,226,174,.06);
+}
+
+.scene4-detail-icon {
+    font-size: 29px;
+    margin-bottom: 9px;
+    filter: drop-shadow(0 0 8px rgba(255,220,150,.6));
+}
+
+.scene4-detail-label {
+    color: #e8c78e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.scene4-detail-value {
+    color: #fff8e9;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.scene4-rsvp-box {
+    width: 100%;
+    padding: 23px 18px 22px;
+    border-top: 1px solid rgba(232,197,139,.45);
+    border-bottom: 1px solid rgba(232,197,139,.45);
+    background: rgba(13,6,25,.38);
+    border-radius: 18px;
+    text-align: left;
+}
+
+.scene4-rsvp-title {
+    color: #f9dfad;
+    font-size: clamp(19px, 3.5vw, 25px);
+    font-weight: normal;
+    margin-bottom: 6px;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255,216,150,.45);
+}
+
+.scene4-rsvp-subtitle {
+    color: #e8c78e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.scene4-rsvp-text {
+    color: #fff6e8;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.scene4-step {
+    margin-bottom: 18px;
+    padding: 15px;
+    border: 1px solid rgba(226,190,132,.35);
+    border-radius: 15px;
+    background: rgba(25, 11, 41, .72);
+}
+
+.scene4-step-title {
+    color: #ffe0a2;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.scene4-step-help {
+    color: #e8d6bd;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.scene4-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.scene4-meta-field label {
+    display: block;
+    color: #e8c78e;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.scene4-meta-field input,
+.scene4-step select,
+.scene4-step textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid rgba(226,190,132,.6);
+    border-radius: 10px;
+    background: rgba(14, 6, 26, .9);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.scene4-choice-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.scene4-choice-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border: 1px solid rgba(226,190,132,.5);
+    border-radius: 12px;
+    background: rgba(39, 18, 61, .75);
+    color: #fff8e9;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.scene4-char-counter {
+    margin-top: 6px;
+    text-align: right;
+    color: #e8c78e;
+    font-size: 11px;
+}
+
+.scene4-rsvp-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.scene4-confirm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: min(360px, 100%);
+    padding: 14px 20px;
+    border: 1.5px solid #ffe6ae;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #d9b36f, #9b663e);
+    color: #29152e;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    cursor: pointer;
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.35),
+        0 0 18px rgba(255,214,145,.25);
+    transition: .3s;
+}
+
+.scene4-confirm-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 28px rgba(255,220,157,.65);
+}
+
+.scene4-confirm-button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+.scene4-confirm-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.scene4-rsvp-status {
+    color: #f8e7c8;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.scene4-navigation {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    width: min(500px, 100%);
+    margin: 0 auto 20px;
+}
+
+.scene4-navigation button {
+    min-width: 155px;
+    padding: 14px 20px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #76508b, #35184c);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 17px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.scene4-navigation button:last-child {
+    background: linear-gradient(135deg, #e3bd7c, #a8733c);
+    color: #29152e;
+    border-color: #fff0c9;
+}
+
+.scene4-navigation button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(255,220,165,.5);
+}
+
+.scene4-navigation button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+@media(max-width: 600px) {
+
+    #scene4 {
+        padding: 22px 12px 20px;
+    }
+
+    .scene4-heading {
+        margin-bottom: 18px;
+    }
+
+    .scene4-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .scene4-heading > p:last-child {
+        font-size: 13px;
+        padding: 0 8px;
+    }
+
+    .scene4-card {
+        width: 100%;
+        padding: 25px 15px 22px;
+        border-radius: 22px;
+        margin-bottom: 20px;
+    }
+
+    .scene4-details,
+    .scene4-meta-grid,
+    .scene4-choice-group {
+        grid-template-columns: 1fr;
+    }
+
+    .scene4-details {
+        gap: 11px;
+        margin: 12px auto 20px;
+    }
+
+    .scene4-detail {
+        min-height: 115px;
+        padding: 14px 10px;
+    }
+
+    .scene4-detail-value {
+        font-size: 14px;
+    }
+
+    .scene4-rsvp-box {
+        padding: 19px 12px 18px;
+    }
+
+    .scene4-rsvp-text {
+        font-size: 13px;
+    }
+
+    .scene4-confirm-button {
+        font-size: 12px;
+        padding: 13px 15px;
+    }
+
+    .scene4-navigation {
+        gap: 9px;
+    }
+
+    .scene4-navigation button {
+        min-width: 130px;
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   ESCENA 5 - AGRADECIMIENTO A LOS INVITADOS
+   MÁS LLAMATIVO + DURACIÓN MAYOR + CIERRE TIPO TV
+   ========================================= */
+
+#scene5 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    isolation: isolate;
+    z-index: 400;
+    padding: 30px 16px 25px;
+    color: #fff;
+    text-align: center;
+    transform-origin: center center;
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(242, 198, 128, 0.36), transparent 48%),
+        radial-gradient(ellipse at 15% 80%, rgba(145, 78, 196, 0.34), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(226, 174, 92, 0.24), transparent 45%),
+        linear-gradient(160deg, #10091f 0%, #2d1447 48%, #0d0618 100%);
+}
+
+#scene5.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: tvPowerOff 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tvPowerOff {
+    0% {
+        opacity: 0;
+        transform: scale(1.02, 1.02);
+        filter: brightness(1.06);
+    }
+    8% {
+        opacity: 1;
+        transform: scale(1, 1);
+        filter: brightness(1.04);
+    }
+    76% {
+        opacity: 1;
+        transform: scale(1, 1);
+        filter: brightness(1);
+    }
+    86% {
+        opacity: 1;
+        transform: scale(1.04, 0.012);
+        filter: brightness(2.35) contrast(1.35);
+    }
+    94% {
+        opacity: 0.92;
+        transform: scale(0.18, 0.006);
+        filter: brightness(2.8);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0, 0.002);
+        filter: brightness(0);
+    }
+}
+
+.scene5-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 16% 18%, #fff5d6 90%, transparent),
+        radial-gradient(2px 2px at 32% 36%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 50% 14%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 72% 24%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 88% 18%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 78% 62%, #e8caff 90%, transparent),
+        radial-gradient(2px 2px at 22% 74%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 55% 84%, #ffe6a8 90%, transparent),
+        radial-gradient(2px 2px at 90% 86%, #fff 90%, transparent);
+    animation: scene5Twinkle 3s infinite alternate;
+}
+
+@keyframes scene5Twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+#envelope-rain-scene5 {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scene5-firework {
+    position: fixed;
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: #ffe49a;
+    box-shadow:
+        0 -34px #ffe49a,
+        24px -24px #dcaaff,
+        34px 0 #ffe49a,
+        24px 24px #dcaaff,
+        0 34px #ffe49a,
+        -24px 24px #dcaaff,
+        -34px 0 #ffe49a,
+        -24px -24px #dcaaff;
+    animation: scene5Explode 1.8s ease-out infinite;
+}
+
+.scene5-firework.one {
+    top: 16%;
+    left: 14%;
+}
+
+.scene5-firework.two {
+    top: 22%;
+    right: 15%;
+    animation-delay: .6s;
+}
+
+.scene5-firework.three {
+    top: 68%;
+    left: 11%;
+    animation-delay: 1.1s;
+}
+
+.scene5-firework.four {
+    top: 72%;
+    right: 12%;
+    animation-delay: 1.5s;
+}
+
+@keyframes scene5Explode {
+    0% { opacity: 0; transform: scale(.1); }
+    25% { opacity: 1; transform: scale(.75); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+.scene5-content {
+    position: relative;
+    z-index: 3;
+    width: min(760px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    animation: scene5Appear 1s ease both;
+}
+
+@keyframes scene5Appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scene5-eyebrow {
+    color: #ffe2a6;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 14px rgba(255,220,150,.75);
+}
+
+.scene5-content h1 {
+    color: #ffebb8;
+    font-size: clamp(34px, 7.2vw, 58px);
+    font-weight: normal;
+    letter-spacing: 2.5px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    text-shadow:
+        0 0 14px rgba(255,218,150,.9),
+        0 0 32px rgba(215,155,255,.55);
+}
+
+.scene5-card {
+    position: relative;
+    isolation: isolate;
+    width: min(680px, 96%);
+    margin: 0 auto 25px;
+    padding: 36px 32px 32px;
+    border: 2px solid #ecc683;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(178,118,224,.28), transparent 65%),
+        linear-gradient(145deg, rgba(58,28,84,.98), rgba(19,8,35,.98));
+    box-shadow:
+        0 18px 50px rgba(0,0,0,.62),
+        0 0 28px rgba(255,218,158,.38),
+        0 0 65px rgba(182,120,235,.26),
+        inset 0 0 30px rgba(255,224,174,.1);
+    animation: scene5CardGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes scene5CardGlow {
+    from {
+        box-shadow:
+            0 18px 50px rgba(0,0,0,.62),
+            0 0 22px rgba(255,218,158,.28),
+            0 0 48px rgba(182,120,235,.2),
+            inset 0 0 30px rgba(255,224,174,.1);
+    }
+    to {
+        box-shadow:
+            0 18px 50px rgba(0,0,0,.62),
+            0 0 36px rgba(255,218,158,.5),
+            0 0 75px rgba(182,120,235,.36),
+            inset 0 0 38px rgba(255,224,174,.16);
+    }
+}
+
+.scene5-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9px;
+    border: 1px solid rgba(255,224,168,.52);
+    border-radius: 19px;
+    pointer-events: none;
+}
+
+.scene5-decoration {
+    color: #f8d995;
+    font-size: 27px;
+    letter-spacing: 9px;
+    margin: 3px 0 17px;
+    text-shadow: 0 0 15px rgba(255,215,140,.8);
+}
+
+.scene5-guest-name {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 20px;
+    border: 1px solid #f3d49a;
+    border-radius: 30px;
+    background: rgba(91, 43, 122, .65);
+    color: #fff4d2;
+    font-size: clamp(16px, 3.5vw, 22px);
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,.5);
+}
+
+.scene5-message {
+    color: #fff6e8;
+    font-size: clamp(15px, 2.8vw, 17px);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.scene5-reminder {
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(232,197,139,.45);
+    background: rgba(13,6,25,.45);
+    color: #f9dfad;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+.scene5-closing {
+    color: #ffe7b3;
+    font-size: clamp(18px, 3.5vw, 23px);
+    font-style: italic;
+    text-shadow: 0 0 12px rgba(255,216,150,.45);
+}
+
+.scene5-navigation {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    width: min(500px, 100%);
+    margin: 0 auto 20px;
+}
+
+.scene5-navigation button {
+    min-width: 155px;
+    padding: 14px 20px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #76508b, #35184c);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 17px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.scene5-navigation button:last-child {
+    background: linear-gradient(135deg, #e3bd7c, #a8733c);
+    color: #29152e;
+    border-color: #fff0c9;
+}
+
+.scene5-navigation button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(255,220,165,.5);
+}
+
+.scene5-navigation button:focus-visible {
+    outline: 3px solid #fff4cf;
+    outline-offset: 4px;
+}
+
+@media(max-width: 600px) {
+    #scene5 {
+        padding: 22px 12px 20px;
+        justify-content: flex-start;
+    }
+
+    .scene5-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .scene5-card {
+        width: 100%;
+        padding: 25px 16px 22px;
+        border-radius: 22px;
+        margin-bottom: 20px;
+    }
+
+    .scene5-reminder {
+        font-size: 13px;
+        padding: 13px 12px;
+    }
+
+    .scene5-navigation {
+        gap: 9px;
+    }
+
+    .scene5-navigation button {
+        min-width: 130px;
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOTÓN FLOTANTE DE PAUSAR / REPRODUCIR MÚSICA (OCULTO EN ESCENA 2) -->
+<button type="button" class="music-toggle-btn hidden" id="musicToggleBtn" aria-label="Pausar o reproducir música">
+    🔊 Pausar música
+</button>
+
+<!-- =====================================
+     ESCENA 1 - CASTILLO MÁGICO
+     ===================================== -->
+
+<main class="scene" id="scene">
+
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="mountains"></div>
+
+    <div class="castle">
+
+        <div class="tower tower-center"></div>
+        <div class="tower tower-outer-left"></div>
+        <div class="tower tower-outer-right"></div>
+        <div class="tower tower-left"></div>
+        <div class="tower tower-right"></div>
+        <div class="tower tower-center-left"></div>
+        <div class="tower tower-center-right"></div>
+
+        <div class="castle-balcony left-balcony" aria-hidden="true"></div>
+        <div class="castle-balcony right-balcony" aria-hidden="true"></div>
+        <div class="castle-balcony upper-balcony" aria-hidden="true"></div>
+
+        <div class="castle-wall">
+            <div class="window"></div>
+        </div>
+
+        <div class="stairs"></div>
+
+        <div class="door-frame">
+            <div class="castle-interior" aria-hidden="true">
+                <div class="interior-pillars"></div>
+                <div class="interior-chandelier"></div>
+                <div class="interior-hallway"></div>
+            </div>
+            <div class="door-light"></div>
+            <div class="door left"></div>
+            <div class="door right"></div>
+        </div>
+
+    </div>
+
+    <div class="ground-floor"></div>
+
+    <!-- Prado natural, pasto y jardín de flores a los lados -->
+    <div class="meadow-surroundings" aria-hidden="true">
+        <div class="meadow-hill left"></div>
+        <div class="meadow-hill right"></div>
+        <div class="grass-blades left"></div>
+        <div class="grass-blades right"></div>
+
+        <div class="wild-foliage f1"></div>
+        <div class="wild-foliage f2"></div>
+        <div class="wild-foliage f3"></div>
+        <div class="wild-foliage f4"></div>
+
+        <span class="wild-flower wf1"></span>
+        <span class="wild-flower wf2"></span>
+        <span class="wild-flower wf3"></span>
+        <span class="wild-flower wf4"></span>
+        <span class="wild-flower wf5"></span>
+        <span class="wild-flower wf6"></span>
+        <span class="wild-flower wf7"></span>
+        <span class="wild-flower wf8"></span>
+        <span class="wild-flower wf9"></span>
+        <span class="wild-flower wf10"></span>
+
+        <span class="meadow-firefly ff1"></span>
+        <span class="meadow-firefly ff2"></span>
+        <span class="meadow-firefly ff3"></span>
+        <span class="meadow-firefly ff4"></span>
+    </div>
+
+    <div class="castle-path"></div>
+    <div class="royal-carpet"></div>
+
+    <div class="princess" id="princessWalk">
+
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+
+        <div class="rapunzel-braid"></div>
+        <div class="princess-hair"></div>
+        <div class="princess-head"></div>
+        <div class="princess-eyes" aria-hidden="true">
+            <span class="princess-eye"></span>
+            <span class="princess-eye"></span>
+        </div>
+        <div class="princess-nose" aria-hidden="true"></div>
+        <div class="princess-neck"></div>
+        <div class="princess-body"></div>
+
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+
+        <div class="princess-skirt"></div>
+
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+
+    </div>
+
+    <div class="door-welcome-greeting" id="doorWelcomeGreeting" role="status" aria-live="polite">
+        ¡Hola, mi nombre es July Jasbleidy Salamanca, bienvenidos!
+    </div>
+
+    <!-- Muchos juegos pirotécnicos desde el castillo al abrirse la puerta -->
+    <div class="castle-fireworks" aria-hidden="true">
+        <div class="firework gold f1"></div>
+        <div class="firework rose f2"></div>
+        <div class="firework cyan f3"></div>
+        <div class="firework gold f4"></div>
+        <div class="firework rose f5"></div>
+        <div class="firework cyan f6"></div>
+        <div class="firework gold f7"></div>
+        <div class="firework rose f8"></div>
+        <div class="firework cyan f9"></div>
+        <div class="firework gold f10"></div>
+    </div>
+
+    <div class="invitation-text">
+        <p class="eyebrow">UNA NOCHE MÁGICA</p>
+        <h1>XV AÑOS</h1>
+        <h2>July Jasbleidy Salamanca</h2>
+        <p class="description">
+            Una noche para soñar, celebrar y recordar.
+        </p>
+        <p id="greeting" class="guest-greeting">
+            ¡Estás invitado a esta noche especial!
+        </p>
+    </div>
+
+    <div id="envelope-rain"></div>
+
+    <button class="enter-button" id="enter">
+        ✨ INGRESAR A LA INVITACIÓN ✨
+    </button>
+
+    <footer class="credits-badge scene1-credits">
+        Diseño y creación: <span class="credits-author">Wilder Alexander Orjuela Ruiz</span>
+        <span class="credits-sub">Todos los derechos reservados 2026</span>
+    </footer>
+
+</main>
+
+<!-- =====================================
+     ESCENA 2 - UNA HISTORIA, MIL RECUERDOS
+     ===================================== -->
+
+<section id="scene2">
+
+    <div class="scene2-stars"></div>
+
+    <div id="envelope-rain-scene2"></div>
+
+    <div class="scene2-firework gold one"></div>
+    <div class="scene2-firework rose two"></div>
+    <div class="scene2-firework three"></div>
+    <div class="scene2-firework gold four"></div>
+    <div class="scene2-firework rose five"></div>
+    <div class="scene2-firework six"></div>
+    <div class="scene2-firework gold seven"></div>
+    <div class="scene2-firework rose eight"></div>
+    <div class="scene2-firework nine"></div>
+    <div class="scene2-firework gold ten"></div>
+    <div class="scene2-firework rose eleven"></div>
+    <div class="scene2-firework twelve"></div>
+
+    <div class="scene2-content">
+
+        <header class="scene2-heading">
+            <p class="eyebrow">UN VIAJE POR SUS RECUERDOS</p>
+
+            <h1>UNA HISTORIA, MIL RECUERDOS</h1>
+
+            <p>
+                Cada fotografía guarda un recuerdo,
+                cada sonrisa cuenta una historia.
+            </p>
+        </header>
+
+        <div class="july-photo-frame">
+            <div class="july-photo-inner">
+
+                <img
+                    src="assets/img/Foto_yuly.jpg"
+                    alt="Fotografía de July Jasbleidy Salamanca">
+
+            </div>
+        </div>
+
+        <div class="scene2-message">
+
+            <p>
+                Cada fotografía guarda un recuerdo, cada sonrisa cuenta
+                una historia y cada momento ha sido parte del camino
+                que hoy nos reúne para celebrar sus quince años.
+            </p>
+
+            <p style="margin-top: 12px;">
+                Los invitamos a viajar por los recuerdos de July Jasbleidy,
+                desde sus primeros días hasta convertirse en la hermosa
+                quinceañera que hoy celebramos.
+            </p>
+
+            <strong>
+                ¡Dale play y disfruta de esta hermosa historia!
+            </strong>
+
+        </div>
+
+        <div class="scene2-media-block">
+
+            <h2 class="scene2-video-title">
+                Un recorrido por sus recuerdos
+            </h2>
+
+            <div class="youtube-frame">
+
+                <iframe
+                    id="julyYoutube"
+                    src=""
+                    title="Video de recuerdos de July Jasbleidy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <p class="scene2-audio-notice">
+                🎵 Aquí puedes pausar y darle play a la música si lo deseas
+            </p>
+
+        </div>
+
+        <div class="scene2-ending">
+            Quince años de recuerdos, sonrisas y sueños.
+            Hoy comienza un nuevo capítulo de esta hermosa historia.
+        </div>
+
+        <nav class="scene2-navigation">
+
+            <button
+                class="scene2-button"
+                id="backScene1">
+                ← REGRESAR
+            </button>
+
+            <button
+                class="scene2-button next"
+                id="nextScene3">
+                CONTINUAR →
+            </button>
+
+        </nav>
+
+        <footer class="credits-badge">
+            Diseño y creación: <span class="credits-author">Wilder Alexander Orjuela Ruiz</span>
+            <span class="credits-sub">Todos los derechos reservados 2026</span>
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     ESCENA 3 - NUESTRA CELEBRACIÓN
+     ===================================== -->
+
+<section id="scene3">
+
+    <div class="scene3-stars"></div>
+
+    <div id="envelope-rain-scene3"></div>
+
+    <div class="scene3-firework one"></div>
+    <div class="scene3-firework two"></div>
+    <div class="scene3-firework three"></div>
+    <div class="scene3-firework four"></div>
+
+    <div class="scene3-content">
+
+        <header class="scene3-heading">
+
+            <p class="scene3-eyebrow">
+                UNA FECHA PARA RECORDAR
+            </p>
+
+            <h1>
+                Nuestra celebración
+            </h1>
+
+            <p>
+                Una noche especial, un momento inolvidable
+                que queremos compartir contigo.
+            </p>
+
+        </header>
+
+        <div class="scene3-card">
+
+            <div class="scene3-decoration">
+                ✦ ✧ ✦
+            </div>
+
+            <p class="scene3-date-label">
+                RESERVA ESTA FECHA
+            </p>
+
+            <h2 class="scene3-date">
+                Sábado<br>
+                16 de enero de 2027
+            </h2>
+
+            <div class="scene3-details">
+
+                <div class="scene3-detail">
+
+                    <span class="scene3-detail-icon">
+                        🕡
+                    </span>
+
+                    <span class="scene3-detail-label">
+                        HORA
+                    </span>
+
+                    <p class="scene3-detail-value">
+                        6:30 p. m.
+                    </p>
+
+                </div>
+
+                <div class="scene3-detail">
+
+                    <span class="scene3-detail-icon">
+                        📍
+                    </span>
+
+                    <span class="scene3-detail-label">
+                        LUGAR
+                    </span>
+
+                    <p class="scene3-detail-value">
+                        Conjunto Residencial Los Cerezos<br>
+                        Carrera 1 #36-50<br>
+                        Soacha, Cundinamarca
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a
+                class="scene3-map-button"
+                href="https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Los+Cerezos%2C+Carrera+1+%2336-50%2C+Soacha%2C+Cundinamarca%2C+Colombia"
+                target="_blank"
+                rel="noopener noreferrer">
+                📍 CÓMO LLEGAR A LA CELEBRACIÓN
+            </a>
+
+            <div class="scene3-countdown-container">
+
+                <h2 class="scene3-countdown-title">
+                    La cuenta regresiva ha comenzado
+                </h2>
+
+                <div class="scene3-countdown">
+
+                    <div class="scene3-time-box">
+                        <span id="countDays">00</span>
+                        <small>DÍAS</small>
+                    </div>
+
+                    <div class="scene3-time-box">
+                        <span id="countHours">00</span>
+                        <small>HORAS</small>
+                    </div>
+
+                    <div class="scene3-time-box">
+                        <span id="countMinutes">00</span>
+                        <small>MINUTOS</small>
+                    </div>
+
+                    <div class="scene3-time-box">
+                        <span id="countSeconds">00</span>
+                        <small>SEGUNDOS</small>
+                    </div>
+
+                </div>
+
+                <p
+                    class="scene3-countdown-message"
+                    id="countdownMessage">
+                    ¡Cada vez falta menos para celebrar juntos!
+                </p>
+
+            </div>
+
+            <div class="scene3-decoration">
+                ✨ ♛ ✨
+            </div>
+
+        </div>
+
+        <nav class="scene3-navigation">
+
+            <button
+                type="button"
+                id="backScene2">
+                ← REGRESAR
+            </button>
+
+            <button
+                type="button"
+                id="nextScene4">
+                CONTINUAR →
+            </button>
+
+        </nav>
+
+        <footer class="credits-badge">
+            Diseño y creación: <span class="credits-author">Wilder Alexander Orjuela Ruiz</span>
+            <span class="credits-sub">Todos los derechos reservados 2026</span>
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     ESCENA 4 - CONFIRMACIÓN Y DETALLES
+     ===================================== -->
+
+<section id="scene4">
+
+    <div class="scene4-stars"></div>
+
+    <div id="envelope-rain-scene4"></div>
+
+    <div class="scene4-firework one"></div>
+    <div class="scene4-firework two"></div>
+    <div class="scene4-firework three"></div>
+    <div class="scene4-firework four"></div>
+
+    <div class="scene4-content">
+
+        <header class="scene4-heading">
+
+            <p class="scene4-eyebrow">
+                UN DETALLE MUY ESPECIAL
+            </p>
+
+            <h1>
+                Te esperamos
+            </h1>
+
+            <p>
+                Tu presencia es nuestro mayor regalo en esta noche
+                inolvidable para July Jasbleidy.
+            </p>
+
+        </header>
+
+        <div class="scene4-card">
+
+            <div class="scene4-decoration">
+                ✦ ✧ ✦
+            </div>
+
+            <div class="scene4-details">
+
+                <div class="scene4-detail">
+
+                    <span class="scene4-detail-icon">
+                        👗
+                    </span>
+
+                    <span class="scene4-detail-label">
+                        VESTIMENTA
+                    </span>
+
+                    <p class="scene4-detail-value">
+                        Libre<br>
+                        Como prefieras ir para celebrar
+                    </p>
+
+                </div>
+
+                <div class="scene4-detail">
+
+                    <span class="scene4-detail-icon">
+                        💌
+                    </span>
+
+                    <span class="scene4-detail-label">
+                        LLUVIA DE SOBRES
+                    </span>
+
+                    <p class="scene4-detail-value">
+                        Tu cariño y buenos deseos<br>
+                        en lluvia de sobres
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form class="scene4-rsvp-box" id="rsvpFormScene4">
+
+                <h2 class="scene4-rsvp-title">
+                    Confirmación de asistencia
+                </h2>
+
+                <p class="scene4-rsvp-subtitle">
+                    XV años de July Jasbleidy Salamanca
+                </p>
+
+                <p class="scene4-rsvp-text">
+                    ¡Nos encantaría contar contigo! Por favor, confirma tu asistencia
+                    para el <strong>sábado 16 de enero de 2027 a las 6:30 p. m.</strong>
+                </p>
+
+                <div class="scene4-step">
+                    <h3 class="scene4-step-title">1. Datos de tu invitación</h3>
+                    <p class="scene4-step-help">
+                        Estos datos aparecerán automáticamente según el enlace personalizado.
+                    </p>
+                    <div class="scene4-meta-grid">
+                        <div class="scene4-meta-field">
+                            <label for="guestName">Nombre del invitado o familia</label>
+                            <input type="text" id="guestName" placeholder="Escribe tu nombre o familia" required>
+                        </div>
+                        <div class="scene4-meta-field">
+                            <label for="guestCode">Código de invitación</label>
+                            <input type="text" id="guestCode" value="invitado-01" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scene4-step">
+                    <h3 class="scene4-step-title">2. ¿Nos acompañarás en esta celebración?</h3>
+                    <div class="scene4-choice-group">
+                        <label class="scene4-choice-option">
+                            <input type="radio" name="attendance" value="si" checked>
+                            <span>¡Sí! Allí estaré.</span>
+                        </label>
+                        <label class="scene4-choice-option">
+                            <input type="radio" name="attendance" value="no">
+                            <span>Lo siento, no podré asistir.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="scene4-step">
+                    <h3 class="scene4-step-title">3. ¿Cuántas personas asistirán?</h3>
+                    <p class="scene4-step-help">
+                        Incluyéndote a ti. El sistema respetará el límite asignado a cada invitación.
+                    </p>
+                    <select id="guestCount">
+                        <option value="1" selected>1 persona</option>
+                        <option value="2">2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                    </select>
+                </div>
+
+                <div class="scene4-step">
+                    <h3 class="scene4-step-title">4. ¿Quieres dejarle un mensaje a July?</h3>
+                    <textarea id="guestMessage" rows="3" maxlength="500" placeholder="Escribe tus buenos deseos para July Jasbleidy..."></textarea>
+                    <div class="scene4-char-counter" id="charCounter">0/500 caracteres</div>
+                </div>
+
+                <div class="scene4-rsvp-actions">
+                    <button type="submit" class="scene4-confirm-button" id="submitRsvpBtn">
+                        ✓ Enviar confirmación
+                    </button>
+                    <p class="scene4-rsvp-status" id="rsvpStatus"></p>
+                </div>
+
+            </form>
+
+            <div class="scene4-decoration">
+                ✨ ♛ ✨
+            </div>
+
+        </div>
+
+        <nav class="scene4-navigation">
+
+            <button
+                type="button"
+                id="backScene3">
+                ← REGRESAR
+            </button>
+
+            <button
+                type="button"
+                id="nextScene5">
+                CONTINUAR →
+            </button>
+
+        </nav>
+
+        <footer class="credits-badge">
+            Diseño y creación: <span class="credits-author">Wilder Alexander Orjuela Ruiz</span>
+            <span class="credits-sub">Todos los derechos reservados 2026</span>
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     ESCENA 5 - AGRADECIMIENTO A LOS INVITADOS
+     ===================================== -->
+
+<section id="scene5">
+
+    <div class="scene5-stars"></div>
+
+    <div id="envelope-rain-scene5"></div>
+
+    <div class="scene5-firework one"></div>
+    <div class="scene5-firework two"></div>
+    <div class="scene5-firework three"></div>
+    <div class="scene5-firework four"></div>
+
+    <div class="scene5-content">
+
+        <p class="scene5-eyebrow">
+            CON TODO NUESTRO CARIÑO
+        </p>
+
+        <h1>
+            ¡Muchas gracias!
+        </h1>
+
+        <div class="scene5-card">
+
+            <div class="scene5-decoration">
+                ✦ ✧ ✦
+            </div>
+
+            <div class="scene5-guest-name" id="thanksGuestName">
+                Queridos invitados
+            </div>
+
+            <p class="scene5-message" id="thanksMainMessage">
+                Gracias por acompañarnos y ser parte de este momento tan
+                especial en la vida de <strong>July Jasbleidy Salamanca</strong>.
+                Su cariño y sus buenos deseos hacen que esta celebración sea
+                aún más inolvidable.
+            </p>
+
+            <div class="scene5-reminder">
+                <strong>Los esperamos en:</strong><br>
+                Sábado 16 de enero de 2027 · 6:30 p. m.<br>
+                Conjunto Residencial Los Cerezos, Carrera 1 #36-50, Soacha
+            </div>
+
+            <p class="scene5-closing">
+                ¡Gracias por compartir este sueño con nosotros!
+            </p>
+
+            <div class="scene5-decoration">
+                ✨ ♛ ✨
+            </div>
+
+        </div>
+
+        <nav class="scene5-navigation">
+
+            <button
+                type="button"
+                id="backScene4">
+                ← REGRESAR
+            </button>
+
+            <button
+                type="button"
+                id="restartScene1">
+                INICIO ↺
+            </button>
+
+        </nav>
+
+        <footer class="credits-badge">
+            Diseño y creación: <span class="credits-author">Wilder Alexander Orjuela Ruiz</span>
+            <span class="credits-sub">Todos los derechos reservados 2026</span>
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- MÚSICA DE FONDO AL ABRIR LA PÁGINA (SE SILENCIA AL PASAR A ESCENA 2) -->
+
+<audio
+    id="singleMusic"
+    src="assets/audio/primera-escena.mp3"
+    preload="auto">
+</audio>
+
+<script>
+
+// =====================================
+// MÚSICA DE FONDO (SUENA EN ESCENA 1, SE PAUSA EN ESCENA 2 Y SE REACTIVA EN LAS DEMÁS)
+// =====================================
+
+const scene = document.getElementById("scene");
+const princessWalk = document.getElementById("princessWalk");
+const doorWelcomeGreeting = document.getElementById("doorWelcomeGreeting");
+const singleMusic = document.getElementById("singleMusic");
+const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+const AUDIO_ACTIVE_SCENES = new Set([1, 3, 4, 5]);
+let activeScene = 1;
+let castleOpened = false;
+let pausedByGuest = false;
+let songCompleted = false;
+let clockTickPulse = false;
+let clockAudioCtx = null;
+
+if (singleMusic) {
+    singleMusic.volume = 0.55;
+    singleMusic.loop = false;
+    singleMusic.addEventListener("ended", () => {
+        songCompleted = true;
+        updateMusicToggleButton();
+    });
+    singleMusic.addEventListener("play", () => {
+        if (activeScene === 2) {
+            singleMusic.pause();
+        }
+        updateMusicToggleButton();
+    });
+}
+
+function playClockTickSound() {
+    if (activeScene !== 3 || pausedByGuest || !isSceneAudioAllowed(3)) return;
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!clockAudioCtx) {
+            clockAudioCtx = new AudioCtx();
+        }
+        if (clockAudioCtx.state === "suspended") {
+            clockAudioCtx.resume();
+        }
+
+        const now = clockAudioCtx.currentTime;
+        const osc = clockAudioCtx.createOscillator();
+        const gain = clockAudioCtx.createGain();
+
+        clockTickPulse = !clockTickPulse;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(clockTickPulse ? 1120 : 880, now);
+        osc.frequency.exponentialRampToValueAtTime(clockTickPulse ? 560 : 440, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+        osc.connect(gain);
+        gain.connect(clockAudioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.06);
+    } catch (e) {
+        // Ignorar si el navegador bloquea el contexto de audio antes del gesto
+    }
+}
+
+function isSceneAudioAllowed(sceneNumber) {
+    return sceneNumber !== 2 && AUDIO_ACTIVE_SCENES.has(sceneNumber);
+}
+
+function updateMusicToggleButton() {
+    if (!musicToggleBtn) return;
+
+    if (!isSceneAudioAllowed(activeScene)) {
+        musicToggleBtn.classList.add("hidden");
+        return;
+    }
+
+    musicToggleBtn.classList.remove("hidden");
+    const isPlaying = singleMusic && !singleMusic.paused && !pausedByGuest && !songCompleted;
+    musicToggleBtn.textContent = isPlaying ? "🔊 Pausar música" : "🔇 Reproducir música";
+}
+
+function syncMusicWithScene(sceneNumber) {
+    activeScene = sceneNumber;
+
+    if (activeScene === 2 || !isSceneAudioAllowed(activeScene)) {
+        if (singleMusic) {
+            singleMusic.pause();
+        }
+        updateMusicToggleButton();
+        return;
+    }
+
+    if (singleMusic && !pausedByGuest && !songCompleted) {
+        singleMusic.play()
+            .then(() => updateMusicToggleButton())
+            .catch(() => updateMusicToggleButton());
+    } else {
+        updateMusicToggleButton();
+    }
+}
+
+function onPrincessArrivedAtCastle() {
+    if (castleOpened) return;
+    castleOpened = true;
+
+    scene.classList.add("open");
+
+    if (doorWelcomeGreeting) {
+        doorWelcomeGreeting.classList.add("visible");
+        setTimeout(() => {
+            doorWelcomeGreeting.classList.remove("visible");
+        }, 2000);
+    }
+
+    syncMusicWithScene(activeScene);
+}
+
+if (princessWalk) {
+    princessWalk.addEventListener("animationend", (event) => {
+        if (event.animationName === "rapunzelWalkToDoor") {
+            onPrincessArrivedAtCastle();
+        }
+    });
+}
+
+// Respaldo exacto al finalizar los 0.6s de espera + 5.6s de caminata (6200ms)
+setTimeout(onPrincessArrivedAtCastle, 6200);
+
+if (musicToggleBtn && singleMusic) {
+    musicToggleBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (!isSceneAudioAllowed(activeScene)) return;
+
+        if (!singleMusic.paused) {
+            pausedByGuest = true;
+            singleMusic.pause();
+            updateMusicToggleButton();
+        } else {
+            pausedByGuest = false;
+            if (songCompleted) {
+                songCompleted = false;
+                singleMusic.currentTime = 0;
+            }
+            singleMusic.play()
+                .then(() => updateMusicToggleButton())
+                .catch(() => updateMusicToggleButton());
+        }
+    });
+}
+
+function attemptAutoplayOnFirstGesture() {
+    if (activeScene === 2) {
+        if (singleMusic && !singleMusic.paused) {
+            singleMusic.pause();
+        }
+        updateMusicToggleButton();
+        return;
+    }
+
+    if (!pausedByGuest && !songCompleted && isSceneAudioAllowed(activeScene) && singleMusic && singleMusic.paused) {
+        singleMusic.play()
+            .then(() => updateMusicToggleButton())
+            .catch(() => updateMusicToggleButton());
+    }
+    updateMusicToggleButton();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    syncMusicWithScene(1);
+});
+
+document.addEventListener("pointerdown", attemptAutoplayOnFirstGesture);
+document.addEventListener("keydown", attemptAutoplayOnFirstGesture);
+
+
+// =====================================
+// LLUVIA DE SOBRES - ESCENAS 1 A 5
+// =====================================
+
+const envelopeColors = [
+    "linear-gradient(145deg,#fff4d5 0%,#f5d58f 35%,#d9a94e 70%,#a8752f 100%)",
+    "linear-gradient(145deg,#fff0d0 0%,#e8c77e 45%,#bd873d 100%)",
+    "linear-gradient(145deg,#fff8e8 0%,#e9d3a6 45%,#c69b59 100%)"
+];
+
+function spawnEnvelope(container, durationBase, durationRange, lifetimeMs) {
+    if (!container) return;
+    const envelope = document.createElement("div");
+    envelope.className = "envelope";
+    envelope.style.left = Math.random() * 100 + "vw";
+    envelope.style.animationDuration = (durationBase + Math.random() * durationRange) + "s";
+    envelope.style.opacity = 0.75 + Math.random() * 0.25;
+    envelope.style.background =
+        envelopeColors[Math.floor(Math.random() * envelopeColors.length)];
+    container.appendChild(envelope);
+    setTimeout(() => envelope.remove(), lifetimeMs);
+}
+
+const rain = document.getElementById("envelope-rain");
+const rainScene2 = document.getElementById("envelope-rain-scene2");
+const rainScene3 = document.getElementById("envelope-rain-scene3");
+const rainScene4 = document.getElementById("envelope-rain-scene4");
+const rainScene5 = document.getElementById("envelope-rain-scene5");
+
+setInterval(() => spawnEnvelope(rain, 5, 5, 11000), 500);
+setInterval(() => spawnEnvelope(rainScene2, 5, 5, 11000), 500);
+setInterval(() => spawnEnvelope(rainScene3, 6, 5, 12000), 650);
+setInterval(() => spawnEnvelope(rainScene4, 6, 5, 12000), 650);
+setInterval(() => spawnEnvelope(rainScene5, 6, 5, 12000), 650);
+
+
+// =====================================
+// CONFIGURACIÓN DEL VIDEO DE YOUTUBE
+// =====================================
+
+const YOUTUBE_VIDEO_ID = "ijpSWEbs-sA";
+const julyYoutube = document.getElementById("julyYoutube");
+
+if (YOUTUBE_VIDEO_ID && julyYoutube) {
+    julyYoutube.src =
+        "https://www.youtube.com/embed/" +
+        YOUTUBE_VIDEO_ID +
+        "?enablejsapi=1&autoplay=0&mute=0&playsinline=1&rel=0";
+}
+
+
+// =====================================
+// ELEMENTOS DE LAS ESCENAS Y NAVEGACIÓN
+// =====================================
+
+const scene2 = document.getElementById("scene2");
+const scene3 = document.getElementById("scene3");
+const scene4 = document.getElementById("scene4");
+const scene5 = document.getElementById("scene5");
+
+const enterButton = document.getElementById("enter");
+const backButton = document.getElementById("backScene1");
+const nextButton = document.getElementById("nextScene3");
+
+const backScene2Button = document.getElementById("backScene2");
+const nextScene4Button = document.getElementById("nextScene4");
+
+const backScene3Button = document.getElementById("backScene3");
+const nextScene5Button = document.getElementById("nextScene5");
+
+const backScene4Button = document.getElementById("backScene4");
+const restartScene1Button = document.getElementById("restartScene1");
+
+const greetingElement = document.getElementById("greeting");
+const thanksGuestName = document.getElementById("thanksGuestName");
+const thanksMainMessage = document.getElementById("thanksMainMessage");
+
+
+// =====================================
+// VIDEO: REPRODUCIR AL LLEGAR A LA VISTA
+// =====================================
+
+let julyVideoObserver = null;
+
+if (YOUTUBE_VIDEO_ID && julyYoutube && scene2) {
+    julyVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const command =
+                entry.isIntersecting && entry.intersectionRatio >= 0.6
+                    ? "playVideo"
+                    : "pauseVideo";
+
+            if (julyYoutube.contentWindow) {
+                julyYoutube.contentWindow.postMessage(
+                    JSON.stringify({
+                        event: "command",
+                        func: command,
+                        args: []
+                    }),
+                    "*"
+                );
+            }
+        });
+    }, {
+        root: scene2,
+        threshold: [0, 0.6, 1]
+    });
+}
+
+
+// =====================================
+// TRANSICIONES ENTRE ESCENAS
+// =====================================
+
+enterButton.addEventListener("click", () => {
+    scene.style.display = "none";
+    scene2.classList.add("active");
+    window.scrollTo(0, 0);
+    scene2.scrollTop = 0;
+    syncMusicWithScene(2);
+
+    if (julyVideoObserver && julyYoutube) {
+        julyVideoObserver.observe(julyYoutube);
+    }
+});
+
+backButton.addEventListener("click", () => {
+    if (julyVideoObserver && julyYoutube) {
+        julyVideoObserver.unobserve(julyYoutube);
+        if (julyYoutube.contentWindow) {
+            julyYoutube.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: "pauseVideo",
+                    args: []
+                }),
+                "*"
+            );
+        }
+    }
+
+    scene2.classList.remove("active");
+    scene.style.display = "block";
+    window.scrollTo(0, 0);
+    syncMusicWithScene(1);
+});
+
+nextButton.addEventListener("click", () => {
+    if (julyVideoObserver && julyYoutube) {
+        julyVideoObserver.unobserve(julyYoutube);
+        if (julyYoutube.contentWindow) {
+            julyYoutube.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: "pauseVideo",
+                    args: []
+                }),
+                "*"
+            );
+        }
+    }
+
+    scene2.classList.remove("active");
+    scene3.classList.add("active");
+    window.scrollTo(0, 0);
+    scene3.scrollTop = 0;
+    syncMusicWithScene(3);
+});
+
+backScene2Button.addEventListener("click", () => {
+    scene3.classList.remove("active");
+    scene2.classList.add("active");
+    window.scrollTo(0, 0);
+    scene2.scrollTop = 0;
+    syncMusicWithScene(2);
+});
+
+nextScene4Button.addEventListener("click", () => {
+    scene3.classList.remove("active");
+    scene4.classList.add("active");
+    window.scrollTo(0, 0);
+    scene4.scrollTop = 0;
+    syncMusicWithScene(4);
+});
+
+backScene3Button.addEventListener("click", () => {
+    scene4.classList.remove("active");
+    scene3.classList.add("active");
+    window.scrollTo(0, 0);
+    scene3.scrollTop = 0;
+    syncMusicWithScene(3);
+});
+
+nextScene5Button.addEventListener("click", () => {
+    scene4.classList.remove("active");
+    scene5.classList.remove("active");
+    void scene5.offsetWidth;
+    scene5.classList.add("active");
+    window.scrollTo(0, 0);
+    scene5.scrollTop = 0;
+    syncMusicWithScene(5);
+});
+
+backScene4Button.addEventListener("click", () => {
+    scene5.classList.remove("active");
+    scene4.classList.add("active");
+    window.scrollTo(0, 0);
+    scene4.scrollTop = 0;
+    syncMusicWithScene(4);
+});
+
+restartScene1Button.addEventListener("click", () => {
+    scene5.classList.remove("active");
+    scene.style.display = "block";
+    window.scrollTo(0, 0);
+    syncMusicWithScene(1);
+});
+
+
+// =====================================
+// CUENTA REGRESIVA - ESCENA 3 (CON SONIDO DE RELOJ)
+// =====================================
+
+const celebrationDate =
+    new Date("2027-01-16T18:30:00-05:00").getTime();
+
+const daysElement = document.getElementById("countDays");
+const hoursElement = document.getElementById("countHours");
+const minutesElement = document.getElementById("countMinutes");
+const secondsElement = document.getElementById("countSeconds");
+const countdownMessage = document.getElementById("countdownMessage");
+
+let countdownInterval;
+
+function updateCountdown(playTick = false) {
+    const now = Date.now();
+    const difference = celebrationDate - now;
+
+    if (difference <= 0) {
+        daysElement.textContent = "00";
+        hoursElement.textContent = "00";
+        minutesElement.textContent = "00";
+        secondsElement.textContent = "00";
+        countdownMessage.textContent =
+            "¡Llegó el gran día! ¡A celebrar!";
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+
+    if (playTick) {
+        playClockTickSound();
+    }
+}
+
+updateCountdown(false);
+countdownInterval = setInterval(() => updateCountdown(true), 1000);
+
+
+// =====================================
+// PERSONALIZACIÓN POR ENLACE Y FORMULARIO RSVP
+// =====================================
+
+const googleScriptUrl = "https://script.google.com/macros/s/AKfycbxzx4rAureYSvxvhcS2j1WUDNo7R86pXbZ78qR5D6zelLl5FgWUwB2uE-2NxDBH2wFj/exec";
+
+const rsvpFormScene4 = document.getElementById("rsvpFormScene4");
+const guestNameInput = document.getElementById("guestName");
+const guestCodeInput = document.getElementById("guestCode");
+const guestCountSelect = document.getElementById("guestCount");
+const guestMessageTextarea = document.getElementById("guestMessage");
+const charCounter = document.getElementById("charCounter");
+const submitRsvpBtn = document.getElementById("submitRsvpBtn");
+const rsvpStatus = document.getElementById("rsvpStatus");
+
+const urlParams = new URLSearchParams(window.location.search);
+const paramCode = (urlParams.get("codigo") || "").trim();
+const paramName = (urlParams.get("invitado") || "").trim();
+const paramMax = parseInt(urlParams.get("max") || "5", 10);
+
+function applyGuestPersonalization() {
+    if (paramCode && guestCodeInput) {
+        guestCodeInput.value = paramCode;
+    }
+    if (paramName) {
+        if (greetingElement) {
+            greetingElement.textContent = `¡Bienvenidos, ${paramName}, a esta noche especial!`;
+        }
+        if (doorWelcomeGreeting) {
+            doorWelcomeGreeting.textContent = `¡Hola, mi nombre es July Jasbleidy Salamanca, bienvenidos ${paramName}!`;
+        }
+        if (guestNameInput) {
+            guestNameInput.value = paramName;
+        }
+        if (thanksGuestName) {
+            thanksGuestName.textContent = paramName;
+        }
+    }
+    if (!Number.isNaN(paramMax) && paramMax >= 1 && paramMax <= 5 && guestCountSelect) {
+        Array.from(guestCountSelect.options).forEach((opt) => {
+            opt.disabled = parseInt(opt.value, 10) > paramMax;
+        });
+        if (parseInt(guestCountSelect.value, 10) > paramMax) {
+            guestCountSelect.value = String(paramMax);
+        }
+    }
+}
+
+applyGuestPersonalization();
+
+if (guestMessageTextarea && charCounter) {
+    guestMessageTextarea.addEventListener("input", () => {
+        charCounter.textContent = `${guestMessageTextarea.value.length}/500 caracteres`;
+    });
+}
+
+if (rsvpFormScene4) {
+    rsvpFormScene4.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const attendanceChecked = rsvpFormScene4.querySelector('input[name="attendance"]:checked');
+        const attendance = attendanceChecked ? attendanceChecked.value : "si";
+        const submittedName = (guestNameInput ? guestNameInput.value : "").trim() || paramName;
+
+        const payload = {
+            fechaConfirmacion: new Date().toISOString(),
+            codigoInvitado: (guestCodeInput ? guestCodeInput.value : "").trim(),
+            nombreInvitado: submittedName,
+            asistencia: attendance,
+            numeroPersonas: attendance === "no" ? 0 : Number(guestCountSelect.value),
+            mensajeJuly: (guestMessageTextarea ? guestMessageTextarea.value : "").trim()
+        };
+
+        try {
+            if (submitRsvpBtn) submitRsvpBtn.disabled = true;
+            if (rsvpStatus) rsvpStatus.textContent = "Enviando confirmación...";
+            await fetch(googleScriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+
+            if (thanksGuestName) {
+                thanksGuestName.textContent = submittedName || "Queridos invitados";
+            }
+            if (thanksMainMessage) {
+                if (attendance === "no") {
+                    thanksMainMessage.innerHTML =
+                        "Aunque los extrañaremos esa noche, agradecemos de corazón su respuesta y sus hermosos deseos para <strong>July Jasbleidy Salamanca</strong>. Siempre estarán presentes en nuestros recuerdos.";
+                } else {
+                    thanksMainMessage.innerHTML =
+                        "Gracias por acompañarnos y ser parte de este momento tan especial en la vida de <strong>July Jasbleidy Salamanca</strong>. ¡Será un honor compartir esta noche mágica con ustedes!";
+                }
+            }
+
+            if (rsvpStatus) {
+                rsvpStatus.textContent = "¡Confirmación guardada! Puedes continuar a la siguiente escena cuando desees.";
+            }
+            rsvpFormScene4.reset();
+            if (charCounter) charCounter.textContent = "0/500 caracteres";
+            applyGuestPersonalization();
+        } catch (err) {
+            if (rsvpStatus) {
+                rsvpStatus.textContent = "No se pudo enviar en este momento. Inténtalo de nuevo.";
+            }
+        } finally {
+            if (submitRsvpBtn) submitRsvpBtn.disabled = false;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
