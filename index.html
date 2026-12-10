@@ -7,7 +7,7 @@
 
 <style>
 /* LOS ESTILOS ORIGINALES DE LAS ESCENAS 1 Y 2 SE CONSERVAN */
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -52,6 +52,40 @@ body {
 
 .music-toggle-btn.hidden {
     display: none;
+}
+
+/* BOTÓN DE REGRESO TRAS EL CIERRE DE LA ESCENA 5 */
+.scene5-reopen-btn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 24px;
+    border: 1.5px solid #f3d6a1;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #76508b, #35184c);
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 220, 165, 0.45);
+    transition: 0.3s;
+}
+
+.scene5-reopen-btn.visible {
+    display: inline-flex;
+}
+
+.scene5-reopen-btn:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 28px rgba(255, 220, 165, 0.7);
 }
 
 /* CRÉDITOS CON UN POCO MÁS DE COLOR EN TODAS LAS PÁGINAS / ESCENAS */
@@ -3289,7 +3323,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: tvPowerOff 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: tvPowerOff 10s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes tvPowerOff {
@@ -3625,6 +3659,11 @@ body {
 <!-- BOTÓN FLOTANTE DE PAUSAR / REPRODUCIR MÚSICA (OCULTO EN ESCENA 2) -->
 <button type="button" class="music-toggle-btn hidden" id="musicToggleBtn" aria-label="Pausar o reproducir música" title="Pausar o reproducir música">
     🔔
+</button>
+
+<!-- BOTÓN FLOTANTE PARA VOLVER A ABRIR LA ESCENA 5 TRAS EL CIERRE TIPO TV -->
+<button type="button" class="scene5-reopen-btn" id="reopenScene5Btn">
+    ← VOLVER A LA INVITACIÓN
 </button>
 
 <!-- =====================================
@@ -4555,7 +4594,7 @@ setInterval(() => spawnEnvelope(rainScene5, 6, 5, 12000), 650);
 // CONFIGURACIÓN DEL VIDEO DE YOUTUBE
 // =====================================
 
-const YOUTUBE_VIDEO_ID = "ijpSWEbs-sA";
+const YOUTUBE_VIDEO_ID = "2gxDoMaQpY0";
 const julyYoutube = document.getElementById("julyYoutube");
 
 if (YOUTUBE_VIDEO_ID && julyYoutube) {
@@ -4587,6 +4626,7 @@ const nextScene5Button = document.getElementById("nextScene5");
 
 const backScene4Button = document.getElementById("backScene4");
 const restartScene1Button = document.getElementById("restartScene1");
+const reopenScene5Btn = document.getElementById("reopenScene5Btn");
 
 const greetingElement = document.getElementById("greeting");
 const thanksGuestName = document.getElementById("thanksGuestName");
@@ -4709,6 +4749,7 @@ backScene3Button.addEventListener("click", () => {
 });
 
 nextScene5Button.addEventListener("click", () => {
+    if (reopenScene5Btn) reopenScene5Btn.classList.remove("visible");
     scene4.classList.remove("active");
     scene5.classList.remove("active");
     void scene5.offsetWidth;
@@ -4718,7 +4759,26 @@ nextScene5Button.addEventListener("click", () => {
     syncMusicWithScene(5);
 });
 
+if (scene5 && reopenScene5Btn) {
+    scene5.addEventListener("animationend", (event) => {
+        if (event.animationName === "tvPowerOff" && scene5.classList.contains("active")) {
+            reopenScene5Btn.classList.add("visible");
+        }
+    });
+
+    reopenScene5Btn.addEventListener("click", () => {
+        reopenScene5Btn.classList.remove("visible");
+        scene5.classList.remove("active");
+        void scene5.offsetWidth;
+        scene5.classList.add("active");
+        window.scrollTo(0, 0);
+        scene5.scrollTop = 0;
+        syncMusicWithScene(5);
+    });
+}
+
 backScene4Button.addEventListener("click", () => {
+    if (reopenScene5Btn) reopenScene5Btn.classList.remove("visible");
     scene5.classList.remove("active");
     scene4.classList.add("active");
     window.scrollTo(0, 0);
@@ -4727,6 +4787,7 @@ backScene4Button.addEventListener("click", () => {
 });
 
 restartScene1Button.addEventListener("click", () => {
+    if (reopenScene5Btn) reopenScene5Btn.classList.remove("visible");
     scene5.classList.remove("active");
     scene.style.display = "block";
     window.scrollTo(0, 0);
