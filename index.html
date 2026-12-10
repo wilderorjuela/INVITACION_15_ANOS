@@ -13,9 +13,12 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
     font-family: Georgia, serif;
     background: #10091f;
     color: #fff;
@@ -142,6 +145,7 @@ body {
 .scene {
     position: relative;
     width: 100%;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     min-height: 540px;
@@ -1757,6 +1761,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100%;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     min-height: 620px;
@@ -1895,6 +1900,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 760px;
+    min-width: 0;
     margin-left: auto;
     margin-right: auto;
     display: flex;
@@ -1919,6 +1925,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 680px;
+    min-width: 0;
     margin: 0 auto 22px;
 }
 
@@ -1948,6 +1955,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 440px;
+    min-width: 0;
     aspect-ratio: 4 / 5;
     padding: 9px;
     margin: 0 auto 24px;
@@ -1988,6 +1996,7 @@ body {
     isolation: isolate;
     width: 100%;
     max-width: 660px;
+    min-width: 0;
     margin: 0 auto 26px;
     padding: 24px 26px;
     border: 1.5px solid #f3d49a;
@@ -2032,6 +2041,7 @@ body {
 .scene2-media-block {
     width: 100%;
     max-width: 520px;
+    min-width: 0;
     margin: 0 auto 22px;
     padding: 20px 16px 16px;
     border-radius: 22px;
@@ -2054,6 +2064,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 340px;
+    min-width: 0;
     aspect-ratio: 9 / 16;
     margin: 0 auto 14px;
     padding: 7px;
@@ -2112,6 +2123,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 640px;
+    min-width: 0;
     margin: 0 auto 22px;
     padding: 15px 18px;
     border-radius: 16px;
@@ -2271,6 +2283,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100%;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     min-height: 620px;
@@ -2380,6 +2393,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 850px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2390,6 +2404,7 @@ body {
 .scene3-heading {
     width: 100%;
     max-width: 760px;
+    min-width: 0;
     margin: 0 auto 25px;
     animation: scene3Appear 1s ease both;
 }
@@ -2437,6 +2452,7 @@ body {
     isolation: isolate;
     width: 100%;
     max-width: 700px;
+    min-width: 0;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 25px;
@@ -2512,9 +2528,11 @@ body {
     gap: 15px;
     margin: 30px auto 25px;
     width: 100%;
+    min-width: 0;
 }
 
 .scene3-detail {
+    min-width: 0;
     min-height: 145px;
     display: flex;
     flex-direction: column;
@@ -2559,6 +2577,7 @@ body {
     justify-content: center;
     gap: 9px;
     width: min(340px, 100%);
+    max-width: 100%;
     margin: 0 auto 28px;
     padding: 14px 20px;
     border: 1.5px solid #ffe6ae;
@@ -2588,6 +2607,8 @@ body {
 
 .scene3-countdown-container {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 23px 15px 20px;
     border-top: 1px solid rgba(232,197,139,.45);
     border-bottom: 1px solid rgba(232,197,139,.45);
@@ -2605,15 +2626,17 @@ body {
 
 .scene3-countdown {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     width: 100%;
     max-width: 510px;
+    min-width: 0;
     margin: 0 auto;
 }
 
 .scene3-time-box {
     min-width: 0;
+    overflow: hidden;
     padding: 15px 6px 12px;
     border: 1px solid #d9b778;
     border-radius: 13px;
@@ -2626,7 +2649,7 @@ body {
 .scene3-time-box span {
     display: block;
     color: #ffe7b4;
-    font-size: clamp(25px, 5vw, 39px);
+    font-size: clamp(22px, 5vw, 39px);
     font-weight: bold;
     line-height: 1.2;
     text-shadow: 0 0 12px rgba(255,220,145,.6);
@@ -2639,6 +2662,7 @@ body {
     color: #e9cda0;
     font-size: 9px;
     letter-spacing: 2px;
+    white-space: nowrap;
 }
 
 .scene3-countdown-message {
@@ -2715,7 +2739,7 @@ body {
 
     .scene3-card {
         width: 100%;
-        padding: 25px 15px 22px;
+        padding: 25px 14px 22px;
         border-radius: 22px;
         margin-left: auto;
         margin-right: auto;
@@ -2743,31 +2767,32 @@ body {
     }
 
     .scene3-map-button {
-        font-size: 12px;
-        padding: 13px 15px;
+        font-size: 11.5px;
+        padding: 13px 12px;
         margin-bottom: 23px;
     }
 
     .scene3-countdown-container {
-        padding: 19px 8px 17px;
+        padding: 18px 8px 16px;
     }
 
     .scene3-countdown {
-        gap: 6px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
     }
 
     .scene3-time-box {
-        padding: 12px 3px 10px;
+        padding: 11px 2px 9px;
         border-radius: 10px;
     }
 
     .scene3-time-box span {
-        font-size: clamp(21px, 7vw, 30px);
+        font-size: clamp(19px, 6.2vw, 28px);
     }
 
     .scene3-time-box small {
-        font-size: 8px;
-        letter-spacing: 1px;
+        font-size: 7.5px;
+        letter-spacing: 0.4px;
     }
 
     .scene3-countdown-message {
@@ -2796,6 +2821,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100%;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     min-height: 620px;
@@ -2905,6 +2931,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 850px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2915,6 +2942,7 @@ body {
 .scene4-heading {
     width: 100%;
     max-width: 760px;
+    min-width: 0;
     margin: 0 auto 25px;
     animation: scene4Appear 1s ease both;
 }
@@ -2962,6 +2990,7 @@ body {
     isolation: isolate;
     width: 100%;
     max-width: 700px;
+    min-width: 0;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 25px;
@@ -3020,9 +3049,11 @@ body {
     gap: 15px;
     margin: 15px auto 25px;
     width: 100%;
+    min-width: 0;
 }
 
 .scene4-detail {
+    min-width: 0;
     min-height: 145px;
     display: flex;
     flex-direction: column;
@@ -3063,6 +3094,8 @@ body {
 
 .scene4-rsvp-box {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 23px 18px 22px;
     border-top: 1px solid rgba(232,197,139,.45);
     border-bottom: 1px solid rgba(232,197,139,.45);
@@ -3102,6 +3135,7 @@ body {
     border: 1px solid rgba(226,190,132,.35);
     border-radius: 15px;
     background: rgba(25, 11, 41, .72);
+    min-width: 0;
 }
 
 .scene4-step-title {
@@ -3121,6 +3155,11 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    min-width: 0;
+}
+
+.scene4-meta-field {
+    min-width: 0;
 }
 
 .scene4-meta-field label {
@@ -3134,6 +3173,7 @@ body {
 .scene4-step select,
 .scene4-step textarea {
     width: 100%;
+    max-width: 100%;
     padding: 11px 12px;
     border: 1px solid rgba(226,190,132,.6);
     border-radius: 10px;
@@ -3147,6 +3187,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    min-width: 0;
 }
 
 .scene4-choice-option {
@@ -3160,6 +3201,7 @@ body {
     color: #fff8e9;
     font-size: 13px;
     cursor: pointer;
+    min-width: 0;
 }
 
 .scene4-char-counter {
@@ -3183,6 +3225,7 @@ body {
     justify-content: center;
     gap: 9px;
     width: min(360px, 100%);
+    max-width: 100%;
     padding: 14px 20px;
     border: 1.5px solid #ffe6ae;
     border-radius: 40px;
@@ -3289,7 +3332,7 @@ body {
 
     .scene4-card {
         width: 100%;
-        padding: 25px 15px 22px;
+        padding: 25px 14px 22px;
         border-radius: 22px;
         margin-left: auto;
         margin-right: auto;
@@ -3351,6 +3394,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100%;
+    max-width: 100%;
     height: 100vh;
     height: 100dvh;
     min-height: 620px;
@@ -3496,6 +3540,7 @@ body {
     z-index: 3;
     width: 100%;
     max-width: 760px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3540,6 +3585,7 @@ body {
     isolation: isolate;
     width: 100%;
     max-width: 680px;
+    min-width: 0;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 25px;
