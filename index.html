@@ -1602,12 +1602,12 @@ body {
         0 0 4px #1b0927;
 }
 
-/* BOTÓN ESCENA 1 (MÁS ARRIBA PARA QUE SIEMPRE SEA VISIBLE EN CELULAR) */
+/* BOTÓN ESCENA 1 (SUBIDO UN POCO PARA QUE SIEMPRE SEA VISIBLE EN CELULAR) */
 
 .enter-button {
     position: absolute;
     z-index: 30;
-    bottom: 13%;
+    bottom: 16%;
     left: 50%;
     transform: translateX(-50%);
     width: min(350px, 86%);
@@ -1715,7 +1715,7 @@ body {
     }
 
     .enter-button {
-        bottom: 13.5%;
+        bottom: 16.5%;
         padding: 14px 16px;
     }
 
@@ -1769,7 +1769,7 @@ body {
     color: #fff;
     z-index: 100;
     text-align: center;
-    padding: 32px 16px 26px;
+    padding: 32px 16px 42px;
 }
 
 #scene2.active {
@@ -1892,11 +1892,13 @@ body {
 .scene2-content {
     position: relative;
     z-index: 3;
-    width: min(760px, 100%);
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 26px 20px 18px;
+    padding: 26px 20px 24px;
     border-radius: 28px;
     border: 1.5px solid rgba(243, 212, 154, 0.45);
     background: linear-gradient(
@@ -1942,7 +1944,8 @@ body {
 .july-photo-frame {
     position: relative;
     z-index: 3;
-    width: min(460px, 88vw);
+    width: 100%;
+    max-width: 440px;
     aspect-ratio: 4 / 5;
     padding: 9px;
     margin: 0 auto 24px;
@@ -2047,7 +2050,8 @@ body {
 .youtube-frame {
     position: relative;
     z-index: 3;
-    width: min(350px, 84vw);
+    width: 100%;
+    max-width: 340px;
     aspect-ratio: 9 / 16;
     margin: 0 auto 14px;
     padding: 7px;
@@ -2125,8 +2129,9 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 13px;
-    width: min(500px, 100%);
-    margin: 0 auto 12px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 22px;
 }
 
 .scene2-button {
@@ -2163,11 +2168,12 @@ body {
 
 @media(max-width: 600px) {
     #scene2 {
-        padding: 18px 10px 18px;
+        padding: 18px 14px 36px;
     }
 
     .scene2-content {
-        padding: 18px 10px 14px;
+        width: 100%;
+        padding: 18px 14px 20px;
         border-radius: 22px;
     }
 
@@ -2185,15 +2191,17 @@ body {
     }
 
     .july-photo-frame {
-        width: min(420px, 90vw);
+        width: 100%;
+        max-width: 390px;
         aspect-ratio: 4 / 5;
         padding: 7px;
-        margin-bottom: 19px;
+        margin: 0 auto 19px;
     }
 
     .scene2-message {
+        width: 100%;
         padding: 15px;
-        margin-bottom: 20px;
+        margin: 0 auto 20px;
     }
 
     .scene2-message p {
@@ -2205,7 +2213,9 @@ body {
     }
 
     .scene2-media-block {
-        padding: 14px 10px 12px;
+        width: 100%;
+        padding: 14px 12px 12px;
+        margin: 0 auto 20px;
     }
 
     .scene2-video-title {
@@ -2213,17 +2223,21 @@ body {
     }
 
     .youtube-frame {
-        width: min(330px, 86vw);
-        margin-bottom: 12px;
+        width: 100%;
+        max-width: 310px;
+        margin: 0 auto 12px;
     }
 
     .scene2-ending {
+        width: 100%;
         font-size: 13px;
         padding: 13px;
+        margin: 0 auto 20px;
     }
 
     .scene2-navigation {
         gap: 9px;
+        margin: 0 auto 20px;
     }
 
     .scene2-button {
@@ -2249,7 +2263,7 @@ body {
     overflow-x: hidden;
     isolation: isolate;
     z-index: 200;
-    padding: 30px 16px 25px;
+    padding: 30px 16px 42px;
     color: #fff;
     text-align: center;
     background:
@@ -2349,7 +2363,8 @@ body {
 .scene3-content {
     position: relative;
     z-index: 3;
-    width: min(850px, 100%);
+    width: 100%;
+    max-width: 850px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2357,7 +2372,8 @@ body {
 }
 
 .scene3-heading {
-    width: min(760px, 100%);
+    width: 100%;
+    max-width: 760px;
     margin: 0 auto 25px;
     animation: scene3Appear 1s ease both;
 }
@@ -2403,7 +2419,8 @@ body {
 .scene3-card {
     position: relative;
     isolation: isolate;
-    width: min(700px, 96%);
+    width: 100%;
+    max-width: 700px;
     margin: 0 auto 25px;
     padding: 32px 30px 28px;
     border: 2px solid #d8b477;
@@ -2621,8 +2638,9 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 13px;
-    width: min(500px, 100%);
-    margin: 0 auto 20px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 28px;
 }
 
 .scene3-navigation button {
@@ -2660,7 +2678,7 @@ body {
 @media(max-width: 600px) {
 
     #scene3 {
-        padding: 22px 12px 20px;
+        padding: 22px 14px 36px;
     }
 
     .scene3-heading {
@@ -2681,7 +2699,7 @@ body {
         width: 100%;
         padding: 25px 15px 22px;
         border-radius: 22px;
-        margin-bottom: 20px;
+        margin: 0 auto 20px;
     }
 
     .scene3-date-label {
@@ -2738,6 +2756,7 @@ body {
 
     .scene3-navigation {
         gap: 9px;
+        margin: 0 auto 26px;
     }
 
     .scene3-navigation button {
@@ -2763,7 +2782,7 @@ body {
     overflow-x: hidden;
     isolation: isolate;
     z-index: 300;
-    padding: 30px 16px 25px;
+    padding: 30px 16px 42px;
     color: #fff;
     text-align: center;
     background:
@@ -2863,7 +2882,8 @@ body {
 .scene4-content {
     position: relative;
     z-index: 3;
-    width: min(850px, 100%);
+    width: 100%;
+    max-width: 850px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2871,7 +2891,8 @@ body {
 }
 
 .scene4-heading {
-    width: min(760px, 100%);
+    width: 100%;
+    max-width: 760px;
     margin: 0 auto 25px;
     animation: scene4Appear 1s ease both;
 }
@@ -2917,7 +2938,8 @@ body {
 .scene4-card {
     position: relative;
     isolation: isolate;
-    width: min(700px, 96%);
+    width: 100%;
+    max-width: 700px;
     margin: 0 auto 25px;
     padding: 32px 30px 28px;
     border: 2px solid #d8b477;
@@ -3184,8 +3206,9 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 13px;
-    width: min(500px, 100%);
-    margin: 0 auto 20px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 28px;
 }
 
 .scene4-navigation button {
@@ -3223,7 +3246,7 @@ body {
 @media(max-width: 600px) {
 
     #scene4 {
-        padding: 22px 12px 20px;
+        padding: 22px 14px 36px;
     }
 
     .scene4-heading {
@@ -3244,7 +3267,7 @@ body {
         width: 100%;
         padding: 25px 15px 22px;
         border-radius: 22px;
-        margin-bottom: 20px;
+        margin: 0 auto 20px;
     }
 
     .scene4-details,
@@ -3282,6 +3305,7 @@ body {
 
     .scene4-navigation {
         gap: 9px;
+        margin: 0 auto 26px;
     }
 
     .scene4-navigation button {
@@ -3307,7 +3331,7 @@ body {
     overflow-x: hidden;
     isolation: isolate;
     z-index: 400;
-    padding: 30px 16px 25px;
+    padding: 30px 16px 42px;
     color: #fff;
     text-align: center;
     transform-origin: center center;
@@ -3443,7 +3467,8 @@ body {
 .scene5-content {
     position: relative;
     z-index: 3;
-    width: min(760px, 100%);
+    width: 100%;
+    max-width: 760px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3485,7 +3510,8 @@ body {
 .scene5-card {
     position: relative;
     isolation: isolate;
-    width: min(680px, 96%);
+    width: 100%;
+    max-width: 680px;
     margin: 0 auto 25px;
     padding: 36px 32px 32px;
     border: 2px solid #ecc683;
@@ -3582,8 +3608,9 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 13px;
-    width: min(500px, 100%);
-    margin: 0 auto 20px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 28px;
 }
 
 .scene5-navigation button {
@@ -3620,7 +3647,7 @@ body {
 
 @media(max-width: 600px) {
     #scene5 {
-        padding: 22px 12px 20px;
+        padding: 22px 14px 36px;
         justify-content: flex-start;
     }
 
@@ -3633,7 +3660,7 @@ body {
         width: 100%;
         padding: 25px 16px 22px;
         border-radius: 22px;
-        margin-bottom: 20px;
+        margin: 0 auto 20px;
     }
 
     .scene5-reminder {
@@ -3643,6 +3670,7 @@ body {
 
     .scene5-navigation {
         gap: 9px;
+        margin: 0 auto 26px;
     }
 
     .scene5-navigation button {
