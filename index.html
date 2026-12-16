@@ -1766,7 +1766,7 @@ html, body {
     height: 100dvh;
     min-height: 620px;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     isolation: isolate;
     background:
         radial-gradient(ellipse at 50% 18%, rgba(242, 198, 128, 0.2), transparent 48%),
@@ -2095,6 +2095,7 @@ html, body {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    max-width: 100%;
     margin: 4px auto 4px;
     padding: 9px 16px;
     border-radius: 24px;
@@ -2182,19 +2183,26 @@ html, body {
 
 @media(max-width: 600px) {
     #scene2 {
+        width: 100%;
+        max-width: 100%;
         padding: 18px 14px 86px;
+        align-items: center;
     }
 
     .scene2-content {
         width: 100%;
+        max-width: 100%;
         margin-left: auto;
         margin-right: auto;
         padding: 18px 14px 28px;
         border-radius: 22px;
+        align-items: center;
     }
 
     .scene2-heading {
-        margin-bottom: 16px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 16px;
     }
 
     .scene2-heading .eyebrow {
@@ -2218,6 +2226,7 @@ html, body {
 
     .scene2-message {
         width: 100%;
+        max-width: 100%;
         padding: 15px;
         margin-left: auto;
         margin-right: auto;
@@ -2234,6 +2243,7 @@ html, body {
 
     .scene2-media-block {
         width: 100%;
+        max-width: 100%;
         padding: 14px 12px 12px;
         margin-left: auto;
         margin-right: auto;
@@ -2254,6 +2264,7 @@ html, body {
 
     .scene2-ending {
         width: 100%;
+        max-width: 100%;
         font-size: 13px;
         padding: 13px;
         margin-left: auto;
@@ -2262,12 +2273,15 @@ html, body {
     }
 
     .scene2-navigation {
+        width: 100%;
+        max-width: 100%;
         gap: 9px;
         margin: 0 auto 48px;
     }
 
     .scene2-button {
         min-width: 130px;
+        max-width: 100%;
         padding: 13px 12px;
         font-size: 11px;
     }
@@ -2288,7 +2302,7 @@ html, body {
     height: 100dvh;
     min-height: 620px;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     isolation: isolate;
     z-index: 200;
     padding: 30px 16px 72px;
@@ -2720,11 +2734,23 @@ html, body {
 @media(max-width: 600px) {
 
     #scene3 {
+        width: 100%;
+        max-width: 100%;
         padding: 22px 14px 86px;
+        align-items: center;
+    }
+
+    .scene3-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        align-items: center;
     }
 
     .scene3-heading {
-        margin-bottom: 18px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 18px;
     }
 
     .scene3-eyebrow {
@@ -2739,6 +2765,7 @@ html, body {
 
     .scene3-card {
         width: 100%;
+        max-width: 100%;
         padding: 25px 14px 22px;
         border-radius: 22px;
         margin-left: auto;
@@ -2800,12 +2827,15 @@ html, body {
     }
 
     .scene3-navigation {
+        width: 100%;
+        max-width: 100%;
         gap: 9px;
         margin: 0 auto 48px;
     }
 
     .scene3-navigation button {
         min-width: 130px;
+        max-width: 100%;
         padding: 13px 12px;
         font-size: 11px;
     }
@@ -2826,7 +2856,7 @@ html, body {
     height: 100dvh;
     min-height: 620px;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     isolation: isolate;
     z-index: 300;
     padding: 30px 16px 72px;
@@ -3313,11 +3343,23 @@ html, body {
 @media(max-width: 600px) {
 
     #scene4 {
+        width: 100%;
+        max-width: 100%;
         padding: 22px 14px 86px;
+        align-items: center;
+    }
+
+    .scene4-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        align-items: center;
     }
 
     .scene4-heading {
-        margin-bottom: 18px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 18px;
     }
 
     .scene4-eyebrow {
@@ -3332,6 +3374,7 @@ html, body {
 
     .scene4-card {
         width: 100%;
+        max-width: 100%;
         padding: 25px 14px 22px;
         border-radius: 22px;
         margin-left: auto;
@@ -3373,12 +3416,15 @@ html, body {
     }
 
     .scene4-navigation {
+        width: 100%;
+        max-width: 100%;
         gap: 9px;
         margin: 0 auto 48px;
     }
 
     .scene4-navigation button {
         min-width: 130px;
+        max-width: 100%;
         padding: 13px 12px;
         font-size: 11px;
     }
@@ -3399,7 +3445,7 @@ html, body {
     height: 100dvh;
     min-height: 620px;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     isolation: isolate;
     z-index: 400;
     padding: 30px 16px 72px;
@@ -3640,6 +3686,7 @@ html, body {
 
 .scene5-guest-name {
     display: inline-block;
+    max-width: 100%;
     margin-bottom: 18px;
     padding: 8px 20px;
     border: 1px solid #f3d49a;
@@ -3723,8 +3770,18 @@ html, body {
 
 @media(max-width: 600px) {
     #scene5 {
+        width: 100%;
+        max-width: 100%;
         padding: 22px 14px 86px;
         justify-content: flex-start;
+        align-items: center;
+    }
+
+    .scene5-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        align-items: center;
     }
 
     .scene5-eyebrow {
@@ -3734,6 +3791,7 @@ html, body {
 
     .scene5-card {
         width: 100%;
+        max-width: 100%;
         padding: 25px 16px 22px;
         border-radius: 22px;
         margin-left: auto;
@@ -3747,12 +3805,15 @@ html, body {
     }
 
     .scene5-navigation {
+        width: 100%;
+        max-width: 100%;
         gap: 9px;
         margin: 0 auto 48px;
     }
 
     .scene5-navigation button {
         min-width: 130px;
+        max-width: 100%;
         padding: 13px 12px;
         font-size: 11px;
     }
